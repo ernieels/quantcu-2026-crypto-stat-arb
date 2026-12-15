@@ -1,0 +1,20 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data (ให้รันหลดใหม่จากสคริปตแทนการอัปไฟลดิบขึ้น Git)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Local / Agent / OS
+.env
+.DS_Store
+Thumbs.db
+.agents/
+AGENTS.md
