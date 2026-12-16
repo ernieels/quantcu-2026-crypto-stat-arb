@@ -5,7 +5,9 @@ statsmodels
 requests
 matplotlib
 seaborn
+Pillow
 pytest
 jupyter
 ipykernel
 pyarrow
+pypdf

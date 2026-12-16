@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>QuantCU Bootcamp 2026 — Theme B Crypto Statistical Arbitrage Final Report</title>
+  <style>
+@font-face {
+  font-family: "TH Sarabun New";
+  src: url("file:///C:/Users/BMW%20SERVICE/orca/workspaces/quantcu-2026-crypto-stat-arb/Quant-Developer-TDD-Builder/report/fonts/THSarabunNew.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "TH Sarabun New";
+  src: url("file:///C:/Users/BMW%20SERVICE/orca/workspaces/quantcu-2026-crypto-stat-arb/Quant-Developer-TDD-Builder/report/fonts/THSarabunNew-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "TH Sarabun New";
+  src: url("file:///C:/Users/BMW%20SERVICE/orca/workspaces/quantcu-2026-crypto-stat-arb/Quant-Developer-TDD-Builder/report/fonts/THSarabunNew-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+@font-face {
+  font-family: "TH Sarabun New";
+  src: url("file:///C:/Users/BMW%20SERVICE/orca/workspaces/quantcu-2026-crypto-stat-arb/Quant-Developer-TDD-Builder/report/fonts/THSarabunNew-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+@page {
+  size: A4;
+  margin: 18mm 18mm 18mm 20mm;
+  @bottom-center {
+    content: "หน้า " counter(page);
+    font-family: "TH Sarabun New", sans-serif;
+    font-size: 11pt;
+    color: #475569;
+  }
+}
+@page :first {
+  @bottom-center { content: none; }
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "TH Sarabun New", sans-serif;
+  font-size: 14pt;
+  line-height: 1.15;
+  color: #111827;
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+.page-break { page-break-before: always; break-before: page; }
+h1 {
+  font-size: 18pt;
+  font-weight: 700;
+  color: #0f172a;
+  border-bottom: 1.6pt solid #0072B2;
+  padding-bottom: 2pt;
+  margin: 10pt 0 6pt 0;
+  break-after: avoid;
+}
+h2 {
+  font-size: 15.5pt;
+  font-weight: 700;
+  color: #1e3a5f;
+  margin: 8pt 0 4pt 0;
+  break-after: avoid;
+}
+h3 {
+  font-size: 14pt;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 6pt 0 3pt 0;
+  break-after: avoid;
+}
+p {
+  margin: 0 0 5pt 0;
+  text-align: justify;
+  break-inside: avoid;
+  orphans: 3;
+  widows: 3;
+}
+ul, ol {
+  margin: 2pt 0 5pt 0;
+  padding-left: 16pt;
+}
+li { margin-bottom: 2pt; break-inside: avoid; }
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 258mm;
+  padding: 12mm 6mm 6mm 6mm;
+}
+.cover-badge {
+  font-size: 14pt;
+  font-weight: 700;
+  color: #0072B2;
+  letter-spacing: 0.4pt;
+  text-transform: uppercase;
+  border-left: 4pt solid #0072B2;
+  padding-left: 8pt;
+  margin-bottom: 12pt;
+}
+.cover-title {
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #0f172a;
+  margin: 10pt 0 8pt 0;
+}
+.cover-subtitle {
+  font-size: 15pt;
+  color: #334155;
+  margin-bottom: 16pt;
+}
+.cover-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8pt;
+  margin: 14pt 0;
+}
+.kpi-card {
+  border: 0.8pt solid #cbd5e1;
+  border-top: 2.5pt solid #0072B2;
+  background: #f8fafc;
+  padding: 6pt 8pt;
+}
+.kpi-card.warn { border-top-color: #D55E00; }
+.kpi-card.ok { border-top-color: #009E73; }
+.kpi-label { font-size: 11pt; color: #475569; }
+.kpi-val { font-size: 16pt; font-weight: 700; color: #0f172a; }
+.kpi-sub { font-size: 10.5pt; color: #334155; }
+.cover-meta {
+  border-top: 1.5pt solid #1f2937;
+  border-bottom: 1.5pt solid #1f2937;
+  padding: 10pt 12pt;
+  background: #f8fafc;
+  font-size: 14pt;
+}
+.cover-meta table {
+  width: 100%;
+  border: none;
+  margin: 0;
+}
+.cover-meta td {
+  border: none;
+  padding: 4pt 5pt;
+  line-height: 1.28;
+  background: transparent !important;
+  font-size: 14pt;
+}
+.callout {
+  border-left: 3pt solid #0072B2;
+  background: #f2f8fc;
+  padding: 5pt 8pt;
+  margin: 5pt 0 6pt 0;
+  break-inside: avoid;
+}
+.callout.warn {
+  border-left-color: #D55E00;
+  background: #fff7f2;
+}
+.callout.ok {
+  border-left-color: #009E73;
+  background: #f2fbf7;
+}
+.formula-box {
+  border: 0.7pt solid #cbd5e1;
+  background: #f8fafc;
+  padding: 4pt 8pt;
+  margin: 4pt 0 5pt 0;
+  text-align: center;
+  font-size: 13.5pt;
+  break-inside: avoid;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4pt 0 6pt 0;
+  font-size: 11pt;
+  line-height: 1.1;
+  border-top: 1.4pt solid #1f2937;
+  border-bottom: 1.4pt solid #1f2937;
+  break-inside: avoid;
+}
+table.dense { font-size: 9.5pt; }
+table.dense thead th { padding: 2.5pt 3pt; }
+table.dense tbody td { padding: 2pt 3pt; }
+table.allow-break { break-inside: auto; }
+table.allow-break tr { break-inside: avoid; }
+thead th {
+  background: #eef2f6;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: left;
+  padding: 3pt 4pt;
+  border-bottom: 1pt solid #334155;
+}
+tbody td {
+  padding: 2.5pt 4pt;
+  border-bottom: 0.4pt solid #e2e8f0;
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: #f8fafc; }
+tbody tr.highlight { background: #e8f4fb !important; font-weight: 700; }
+th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.ctr, td.ctr { text-align: center; white-space: nowrap; }
+.table-caption {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 5pt 0 2pt 0;
+  break-after: avoid;
+}
+.figure-block {
+  margin: 5pt 0 6pt 0;
+  text-align: center;
+  break-inside: avoid;
+}
+.figure-block img {
+  max-width: 100%;
+  max-height: 108mm;
+  width: auto;
+  height: auto;
+  border: 0.5pt solid #cbd5e1;
+}
+.figure-block.tall img { max-height: 116mm; }
+.figure-block.solo img { max-height: 145mm; }
+.figure-caption {
+  font-size: 11.5pt;
+  color: #334155;
+  text-align: left;
+  margin-top: 2pt;
+}
+.toc-table { border: none; font-size: 13pt; margin: 3pt 0 7pt 0; }
+.toc-table td { border-bottom: 0.5pt dotted #cbd5e1; padding: 2pt 4pt; background: transparent !important; }
+.toc-pg { text-align: right; font-weight: 700; width: 42pt; color: #0f172a; }
+.ref-list { font-size: 12pt; line-height: 1.2; padding-left: 18pt; }
+.ref-list li { margin-bottom: 3.5pt; text-align: left; }
+.mono { font-family: "Consolas", "Courier New", monospace; font-size: 9.2pt; }
+.small-note { font-size: 11pt; color: #475569; margin-top: 2pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <div class="cover-badge">QuantCU Bootcamp 2026 &mdash; Final Project (โครงงานวิจัยเชิงปริมาณ)</div>
+    <div class="cover-title">กลยุทธ์ Statistical Arbitrage แบบ Dynamic Hedge Ratio, Asymmetric Quantile Threshold และ Convex Execution (MPC) บน Binance USD-M Perpetual Futures</div>
+    <div class="cover-subtitle">Theme B: Relative Value (Edward O. Thorp) | Log-Price Regression (USD/USD) | Point-in-Time 79-Coin Universe (2021&ndash;2026)</div>
+
+    <div class="cover-summary-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Train Champion (C3, N=21)</div>
+        <div class="kpi-val">SR 0.694</div>
+        <div class="kpi-sub">Ann +14.98% | DD 22.18%<br>DSR(21) = 0.3971</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-label">One-Shot OOS C3 (Trial #22)</div>
+        <div class="kpi-val">SR -0.535</div>
+        <div class="kpi-sub">vs Baseline -1.051 (+0.516)<br>Net -$35,516.91 vs -$62,531.84</div>
+      </div>
+      <div class="kpi-card ok">
+        <div class="kpi-label">Pre-Reg Kill Rule (33.27%)</div>
+        <div class="kpi-val">2025-06-28</div>
+        <div class="kpi-sub">DD 34.00% &rarr; เงินสด $68,746.07<br>ช่วยรักษาเงินเพิ่ม +$4,262.98</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-label">OOS Cointegration Decay</div>
+        <div class="kpi-val">EG 5.4%</div>
+        <div class="kpi-sub">GH Regime-Shift 21.4% (4&times;)<br>Half-Life 4.72d &rarr; 10.13d</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <b>ข้อกำหนดมาตรฐานที่ยึดตลอดรายงาน:</b> Regression Space = <span class="mono">log_price</span> (ln <i>P</i><sub>Y,t</sub> = &alpha;<sub>t</sub> + &beta;<sub>t</sub> ln <i>P</i><sub>X,t</sub> + &varepsilon;<sub>t</sub>) &middot; หน่วย Hedge Ratio (&beta;) = <b>USD ของเหรียญ X ต่อ 1 USD ของเหรียญ Y</b> &middot; ราคาปิดรายวัน 00:00 UTC &middot; Annualize ด้วย &radic;365 &middot; ค่าธรรมเนียม 8 bps/ขา/ด้าน (ครบ 2 ขา) + Real Binance Funding Rate &middot; กฎ Margin 50% ตั้งต้น / &ge; 20% Maintenance รายวัน (เติมเงินเฉพาะวันทำการแรกของเดือน)
+    </div>
+  </div>
+
+  <div class="cover-meta">
+    <table>
+      <tr><td style="width:28%;"><b>รูปแบบการทำงาน:</b></td><td>ทำเดี่ยว (Individual Research Track)</td></tr>
+      <tr><td><b>ผู้จัดทำ:</b></td><td>[ชื่อ-นามสกุลผู้จัดทำ]</td></tr>
+      <tr><td><b>ธีมที่เลือก:</b></td><td>ธีม B &mdash; Relative Value (Statistical Arbitrage &mdash; Edward O. Thorp)</td></tr>
+      <tr><td><b>Repository โค้ด:</b></td><td><span class="mono">quantcu-2026-crypto-stat-arb</span> (Reproducible via <span class="mono">python main.py</span> &amp; <span class="mono">pytest tests/</span>)</td></tr>
+      <tr><td><b>วันที่ส่งรายงาน:</b></td><td>มกราคม 2570 (กำหนดส่ง 31 มกราคม 2570)</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="page-break"></div>
+<h1>สารบัญ (Table of Contents)</h1>
+<table class="toc-table">
+  <tbody><tr><td>บทสรุป (Executive Summary)</td><td class='toc-pg'>3</td></tr><tr><td>บทที่ 1: คำถามวิจัยและ Economic Thesis</td><td class='toc-pg'>3</td></tr><tr><td>บทที่ 2: ข้อมูลและการแบ่งช่วงข้อมูล</td><td class='toc-pg'>4</td></tr><tr><td>บทที่ 3: วิธีการศึกษาและเหตุผลที่เลือก</td><td class='toc-pg'>5</td></tr><tr><td>บทที่ 4: ผลลัพธ์ช่วง Train และ Test เทียบกับ Baseline</td><td class='toc-pg'>6</td></tr><tr><td>บทที่ 5: การตรวจสอบความน่าเชื่อถือ (Credible Backtesting)</td><td class='toc-pg'>9</td></tr><tr><td>บทที่ 6: การวัดความเสี่ยง, Risk Limit, Kill Rule และผลช่วงวิกฤต</td><td class='toc-pg'>11</td></tr><tr><td>บทที่ 7: งานเพิ่มเฉพาะธีม B — Cointegration, Half-Life และ P&amp;L ต่อรอบเทรด</td><td class='toc-pg'>12</td></tr><tr><td>บทที่ 8: ข้อจำกัด เงื่อนไขหยุดใช้กลยุทธ์ และแนวทางพัฒนาต่อยอด</td><td class='toc-pg'>14</td></tr><tr><td>รายการอ้างอิง (References)</td><td class='toc-pg'>15</td></tr><tr><td>ภาคผนวก ก: ผลการเทียบ Method ที่เขียนเองกับ Library มาตรฐาน</td><td class='toc-pg'>16</td></tr><tr><td>ภาคผนวก ข: บันทึกการทดลองทั้งหมด 22 รอบ (Trial Ledger)</td><td class='toc-pg'>17</td></tr><tr><td>ภาคผนวก ค: รายการ P&amp;L รายรอบเทรดช่วง Out-of-Sample (Top 10 Winners &amp; Losers)</td><td class='toc-pg'>18</td></tr></tbody>
+</table>
+
+<h2>สารบัญรูปภาพ (List of Figures &mdash; 300 DPI, Okabe-Ito Palette)</h2>
+<table class="toc-table">
+  <tbody><tr><td>รูปที่ 1: กราฟมูลค่าพอร์ต (Equity) และ Drawdown ช่วง Train เทียบกับ One-Shot OOS Test</td><td class='toc-pg'>8</td></tr><tr><td>รูปที่ 2: เส้นระดับ Maintenance Margin รายวันเทียบเกณฑ์ขั้นต่ำ 20% ของธีม B</td><td class='toc-pg'>11</td></tr><tr><td>รูปที่ 3: กลไก Spread, Quantile Bands และ Dynamic Hedge Ratio รายคู่เหรียญ</td><td class='toc-pg'>12</td></tr><tr><td>รูปที่ 4: ผลการทดลองช่วง Train ทั้ง 21 รอบเทียบเกณฑ์ Deflated Sharpe Ratio</td><td class='toc-pg'>7</td></tr><tr><td>รูปที่ 5: ความไวต่อต้นทุนการเทรด (0–35 bps) และความเครียดของ Funding Rate</td><td class='toc-pg'>10</td></tr><tr><td>รูปที่ 6: อัตราการคงอยู่ของ Cointegration และ Half-Life ช่วง Out-of-Sample</td><td class='toc-pg'>13</td></tr></tbody>
+</table>
+
+<h2>สารบัญตารางหลัก (Key Tables)</h2>
+<ul style="font-size:12.5pt;">
+  <li>ตารางที่ 1: สรุปช่วงเวลาข้อมูล Point-in-Time 79 เหรียญ (Train / One-Shot OOS Test / Crisis)</li>
+  <li>ตารางที่ 2: โครงสร้างการทดลอง 21 รอบช่วง Train และสรุปความแม่นยำ Method ที่เขียนเอง</li>
+  <li>ตารางที่ 3: ผลการทดสอบช่วง Train ทั้ง 21 Configurations และผล One-Shot Out-of-Sample Test (Trial #22)</li>
+  <li>ตารางที่ 4: ผลลัพธ์แยกตามปีช่วง OOS (2024 / 2025 / 2026 YTD) และความสมดุล PnL Additivity</li>
+  <li>ตารางที่ 5: การตรวจสอบ Look-Ahead Bias, Placebo Permutation และ Deflated Sharpe Ratio (N=21)</li>
+  <li>ตารางที่ 6: การสอบเทียบ Pre-Registered Risk Limits, Kill Rule และช่วงวิกฤต เม.ย. 2025</li>
+  <li>ตารางที่ 7: งานเพิ่มธีม B &mdash; OOS Cointegration Persistence, Half-Life และสรุป P&amp;L ต่อรอบเทรด</li>
+  <li>ภาคผนวก ก&ndash;ค: ตาราง Parity 57 รายการ, Immutable Trial Ledger 22 รอบ และ Top 10 Winners/Losers</li>
+</ul>
+
+
+<div class="page-break"></div>
+<h1>บทสรุป (Executive Summary)</h1>
+<p>
+งานวิจัยนี้ศึกษาคำถามว่า กลยุทธ์ Statistical Arbitrage แบบ Perp-to-Perp Pairs Trading ที่ปรับสัดส่วนการป้องกันความเสี่ยงตามเวลา (Dynamic Hedge Ratio: Rolling OLS และ 1D Kalman Filter ที่เขียนเองจากสูตรคณิตศาสตร์) ผสานขอบเขตการเทรดแบบไม่สมมาตร (Asymmetric Rolling Empirical Quantiles) และการควบคุมพอร์ตแบบ Convex MPC (Boyd et al., 2017) สามารถสร้างผลตอบแทนหลังปรับความเสี่ยงเหนือกว่า Baseline (Static Train Log-Price OLS + Symmetric Z-score &plusmn;2.0/0.0) ได้หรือไม่บนตลาด Binance USD-M Perpetual Futures ตลอดช่วง 2021&ndash;2026 (จักรวาล Point-in-Time 79 เหรียญที่มี onboardDate &le; 2021-01-01 แบ่ง 7 กลุ่มอุตสาหกรรม 511 คู่เหรียญ โดยไม่ตัดเหรียญถูกถอดถอนออกย้อนหลัง) ภายใต้กฎกองทุนธีม B อย่างเคร่งครัด ได้แก่ การใช้ราคาปิดรายวัน ณ 00:00 UTC, การ Annualize ด้วย &radic;365, การหักค่าธรรมเนียมและ Slippage ครบทั้ง 2 ขาที่ 8 bps/ขา/ด้าน (5 bps Taker + 3 bps Slippage), การคิดกระแสเงินสดจาก Historical Funding Rate จริง, การวางหลักประกันตั้งต้น 50% ของมูลค่าฝั่งซื้อบวก 50% ของมูลค่าฝั่งขาย และการตรวจสอบ Maintenance Margin รายวัน &ge; 20% โดยเติมหลักประกันได้เฉพาะวันทำการแรกของเดือนและบังคับลดสถานะในวันถัดไปหากหลุดเกณฑ์ระหว่างเดือน
+</p>
+<p>
+จากการทดสอบทั้งหมด 21 รอบในช่วง Train (2021-07-01 ถึง 2023-12-31) พบว่า <b>C3_rolling_ols_asym_q_nostop</b> (Rolling OLS 60 วัน + Asymmetric Quantiles Q<sub>2.5%</sub>/Q<sub>97.5%</sub> &rarr; Q<sub>50%</sub>) ทำผลงานสูงสุดด้วย Sharpe Ratio 0.694 (เทียบ Baseline 0.586, Max DD 22.18% vs 33.53%) และผ่านการทดสอบ Placebo Permutation (p = 0.0196) แต่ค่า Deflated Sharpe Ratio หลังปรับการทดลอง 21 รอบอยู่ที่ DSR(N=21) = 0.3971 (&lt; 0.95) ซึ่งเป็นคำเตือนล่วงหน้าก่อนปลดล็อกข้อมูล Test เมื่อนำ C3 ไปทดสอบครั้งเดียวในช่วง Out-of-Sample (2024-01-01 ถึง 2026-11-30, 1,065 วัน, Trial #22) พบว่า C3 ยังคงเอาชนะ Baseline ได้อย่างขาดลอยในทุกมิติด้วย Sharpe Ratio -0.535 เทียบกับ -1.051 (+0.516), ขาดทุนสุทธิน้อยกว่า +$27,014.93 (-$35,516.91 เทียบ -$62,531.84), Max DD ต่ำกว่า (42.19% เทียบ 67.36%) และชนะ Baseline ทุกระดับค่าธรรมเนียม (0&ndash;25 bps) และ Funding Stress (0&times;/1&times;/2&times;) ขณะที่ Kill Rule ที่ลงทะเบียนล่วงหน้า (DD &gt; 33.27%) ทำงานจริงในวันที่ 2025-06-28 ที่ระดับ DD 34.00% ช่วยรักษาเงินสดได้เพิ่ม +$4,262.98 (คงเหลือ $68,746.07 เทียบ $64,483.09 แบบไม่หยุด) <b>ข้อเสนอแนะสำหรับนักลงทุน: ไม่แนะนำให้นำกลยุทธ์นี้ไปใช้งานจริงแบบ Standalone ที่ความถี่รายวัน (1D)</b> เนื่องจากผลตอบแทนสุทธิช่วง OOS ติดลบจากสาเหตุเชิงโครงสร้างที่พิสูจน์ได้ชัดเจน ได้แก่ อัตราการคงอยู่ของ Static Cointegration (Engle-Granger) ลดเหลือเพียง 3/56 (5.4%) เทียบกับ Gregory-Hansen Regime-Shift ที่ผ่าน 12/56 (21.4%) และค่าเฉลี่ย Half-Life ที่ขยายตัวกว่า 2 เท่าจาก 4.72 วันเป็น 10.13 วันจน Funding Drag กัดกินกำไร
+</p>
+
+
+<h1>บทที่ 1: คำถามวิจัยและ Economic Thesis</h1>
+<h2>1.1 คำถามวิจัยและแรงจูงใจทางวิชาการ</h2>
+<p>
+กลยุทธ์ Pairs Trading เป็นรากฐานของ Statistical Arbitrage ที่อาศัยความสัมพันธ์ดุลยภาพระยะยาว (Cointegration) ระหว่างสินทรัพย์ในกลุ่มธุรกิจเดียวกัน (Engle &amp; Granger, 1987; Gatev et al., 2006; Avellaneda &amp; Lee, 2010) อย่างไรก็ตาม ตลาดสัญญาซื้อขายล่วงหน้าไร้กำหนดอายุ (USD-M Perpetual Futures) ในคริปโตเคอร์เรนซีมีโครงสร้างจุลภาคแตกต่างจากตลาดหุ้นสหรัฐฯ อย่างมีนัยสำคัญ ได้แก่ การซื้อขายตลอด 24/7 (Annualization &radic;365), การกระจายของส่วนต่างราคา (Spread) ที่เบ้และมีหางหนา (Skewness &amp; Fat Tails; Krauss &amp; St&uuml;binger, 2017), การเกิด Structural Regime Shift ของค่า &beta;<sub>t</sub> บ่อยครั้ง (Gregory &amp; Hansen, 1996; Tadi &amp; Kortchemski, 2021) และกระแสเงินสด Funding Rate ทุก 8 ชั่วโมงที่ผูกกับความต้องการใช้ Leverage (He et al., 2022) งานวิจัยนี้จึงตั้งคำถามหลักว่า <b>ภายใต้กฎต้นทุนจริงครบ 2 ขา (8 bps/ขา + Real Funding Rate) และกฎ Maintenance Margin &ge; 20% รายวันของธีม B การใช้ Dynamic Hedge Ratio, ขอบเขต Empirical Quantile แบบไม่สมมาตร และการบริหารพอร์ตแบบ Convex MPC (Boyd et al., 2017) สามารถเอาชนะ Static OLS Baseline และรอดพ้นจากการทดสอบแบบ Out-of-Sample ได้หรือไม่</b>
+</p>
+<h2>1.2 สมมติฐานเชิงเศรษฐศาสตร์ (Economic Thesis)</h2>
+<div class="callout">
+  <ol style="margin:0; padding-left:16pt;">
+    <li><b>ใครอยู่อีกฝั่งของตลาด (Who is on the other side):</b> นักลงทุนรายย่อยที่ใช้ Leverage สูงและไล่ราคาตามโมเมนตัม (Leveraged Directional Retail), กระแสคำสั่งบังคับปิดสถานะ (Forced Liquidation Cascades) และ Inventory ระยะสั้นของ Market Maker ที่ต้องการโอนย้ายความเสี่ยงข้ามเหรียญใน Sector เดียวกัน</li>
+    <li><b>ทำไมฝั่งตรงข้ามจึงยอมจ่ายผลตอบแทน (Why they pay):</b> ฝั่งตรงข้ามยอมจ่าย <i>Immediacy &amp; Liquidation Dislocation Premium</i> เพื่อให้สามารถเปิดหรือปิดสถานะได้ทันทีในช่วงที่ราคาคู่เหรียญเบี่ยงเบนออกจากดุลยภาพชั่วคราว รวมถึงยอมจ่ายส่วนต่าง <i>Funding Carry</i> เมื่อฝั่งที่มีความแออัด (Crowding) จ่าย Funding Rate สูงกว่าอีกขาหนึ่ง</li>
+    <li><b>3 เหตุการณ์ที่จะทำให้ Thesis พังล่วงหน้า (Pre-Registered Failure Modes):</b>
+      (ก) <i>Structural Regime Break</i> ที่เกิดกับเหรียญใดเหรียญหนึ่ง เช่น การอนุมัติ ETF, การเปลี่ยน Tokenomics หรือการถูกเพิกถอน ทำให้ Cointegration ขาดสะบั้นถาวร;
+      (ข) <i>Mid-Month Fat-Tail Margin Shock</i> เช่น วิกฤตประกาศภาษีนำเข้าสหรัฐฯ เม.ย. 2025 ที่กด Margin หลุดต่ำกว่า 20% ก่อนวันทำการแรกของเดือนจนถูกบังคับลดสถานะที่จุดขาดทุนลึก; และ
+      (ค) <i>Persistent Negative Funding Carry &amp; Slow Convergence</i> เมื่อ Half-Life ยืดยาวขึ้นจนต้นทุน Funding รายวันกัดกินส่วนต่างราคาที่กลับเข้าสู่ค่าเฉลี่ย
+    </li>
+  </ol>
+</div>
+
+
+<div class="page-break"></div>
+<h1>บทที่ 2: ข้อมูลและการแบ่งช่วงข้อมูล</h1>
+<h2>2.1 แหล่งข้อมูล จักรวาล Point-in-Time และการกำจัดอคติ</h2>
+<p>
+ข้อมูลราคาปิดรายวัน ณ 00:00 UTC, ปริมาณการซื้อขาย (Quote Volume USD) และอัตรา Funding Rate จริงดึงจาก Binance USD-M Perpetual Futures REST API ผสานกับคลังข้อมูลย้อนหลัง <span class="mono">data.binance.vision</span> โดยรวม Funding Rate ทุกรอบ (ทั้งรอบ 8 ชั่วโมงและรอบ 4 ชั่วโมง) ด้วยหน้าต่างแบบ Half-Open <span class="mono">[D 00:00 UTC, D+1 00:00 UTC)</span> เพื่อป้องกันการนับซ้ำที่รอยต่อวันอย่างสมบูรณ์
+</p>
+<p>
+เพื่อขจัด <b>Survivorship Bias</b> อย่างสิ้นเชิง จักรวาลการลงทุนถูกล็อกแบบ <b>Point-in-Time All-Sector Universe</b> โดยคัดเฉพาะสัญญาเหรียญเดี่ยวที่มีวันเปิดซื้อขาย <span class="mono">onboardDate &le; 2021-01-01</span> ได้ทั้งหมด <b>79 เหรียญ</b> แบ่งออกเป็น <b>7 Sector</b> (Layer-1 Major, Layer-1 Enterprise/Legacy, DeFi, Payment/PoW, Web3 Infra, Gaming/Attention, Layer-2 Scaling &amp; Interop) เกิดเป็น <b>511 คู่เหรียญภายใน Sector เดียวกัน</b> (ตัดดัชนีรวม <span class="mono">DEFIUSDT</span> ออกเพื่อไม่ให้จับคู่ซ้ำซ้อน) นอกจากนี้ยังทำ <b>Zero-Volume Zombie Candle Masking</b> ลบแท่งเทียนราคาค้างที่ไม่มีปริมาณซื้อขายออกจำนวน <b>1,141 แท่ง</b> และบังคับปิดสถานะ (Force-Settle) เหรียญที่ถูก Delist หรือ Rebrand ณ วันซื้อขายสุดท้ายโดยไม่ตัดออกย้อนหลัง (พบ 6 เหรียญถูก Delist ช่วง Train ได้แก่ <span class="mono">BZRX, YFII, SRM, CVC, HNT, TOMO</span> เช่น <span class="mono">CVCUSDT</span> ถูกบังคับปิดสถานะวันที่ 2022-11-30 ขาดทุน -$1,451.13)
+</p>
+
+<div class="table-caption">ตารางที่ 1: การแบ่งช่วงข้อมูลและ Firewall ป้องกัน Data Snooping (ล็อกล่วงหน้าก่อนการทดลอง)</div>
+<table>
+  <thead>
+    <tr>
+      <th>ช่วงข้อมูล (Split)</th>
+      <th>ระยะเวลา (UTC)</th>
+      <th class="num">จำนวนวันข้อมูล</th>
+      <th class="num">วันเทรดจริง</th>
+      <th>วัตถุประสงค์และมาตรการควบคุม</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Train (In-Sample)</b></td>
+      <td>2021-01-01 ถึง 2023-12-31</td>
+      <td class="num">1,095</td>
+      <td class="num">914 (เริ่ม 2021-07-01)</td>
+      <td>สกรีนคู่เหรียญ (180 วันแรกเป็น Formation), ทดสอบ 21 Configurations, ตรวจ Validation/DSR และตั้ง Risk Limit + Kill Rule</td>
+    </tr>
+    <tr>
+      <td><b>Test (One-Shot OOS)</b></td>
+      <td>2024-01-01 ถึง 2026-11-30</td>
+      <td class="num">1,065</td>
+      <td class="num">1,065 (12 ไตรมาส)</td>
+      <td>ล็อก Firewall ห้ามอ่านระหว่างพัฒนา ปลดล็อกและรัน <b>ครั้งเดียว</b> (Trial #22) หลัง Pre-Registration ครบถ้วน</td>
+    </tr>
+    <tr>
+      <td><b>Crisis Period (ใน Test)</b></td>
+      <td>2025-04-01 ถึง 2025-04-30</td>
+      <td class="num">30</td>
+      <td class="num">30</td>
+      <td>เหตุการณ์สหรัฐฯ ประกาศภาษีนำเข้า (US Tariff Shock) ทดสอบความทนทานของ Margin &ge; 20% และ Drawdown</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="table-caption">ตารางที่ 1ข: องค์ประกอบ Point-in-Time Universe ทั้ง 79 เหรียญแยกตาม 7 กลุ่มอุตสาหกรรม (511 คู่เหรียญในกลุ่มเดียวกัน)</div>
+<table class="dense">
+  <thead>
+    <tr><th>กลุ่มอุตสาหกรรม (Sector)</th><th class="num">จำนวนเหรียญ</th><th class="num">คู่เหรียญ C(n,2)</th><th>ตัวอย่างสัญลักษณ์ (ตัด USDT)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Payment, Store-of-Value &amp; PoW</td><td class='num'>11</td><td class='num'>55</td><td class='mono'>BTC, BCH, LTC, XRP, XLM, DASH ...</td></tr><tr><td>Layer-1 Smart Contracts (Major)</td><td class='num'>17</td><td class='num'>136</td><td class='mono'>ETH, BNB, ADA, SOL, DOT, AVAX ...</td></tr><tr><td>Layer-1 (Enterprise &amp; Legacy)</td><td class='num'>9</td><td class='num'>36</td><td class='mono'>VET, IOTA, ZIL, ONT, QTUM, IOST ...</td></tr><tr><td>Layer-2 Scaling &amp; Interop</td><td class='num'>5</td><td class='num'>10</td><td class='mono'>MATIC, LRC, OMG, SKL, REN</td></tr><tr><td>DeFi (DEX, Lending &amp; Yield)</td><td class='num'>20</td><td class='num'>190</td><td class='mono'>UNI, SUSHI, 1INCH, CRV, BAL, AAVE ...</td></tr><tr><td>Web3 Infra (Oracle, Storage, Compute)</td><td class='num'>13</td><td class='num'>78</td><td class='mono'>LINK, BAND, TRB, GRT, FIL, STORJ ...</td></tr><tr><td>Gaming, Attention &amp; Payments</td><td class='num'>4</td><td class='num'>6</td><td class='mono'>AXS, ENJ, BAT, SXP</td></tr>
+    <tr class="highlight"><td><b>รวมทั้งหมด (Point-in-Time onboardDate &le; 2021-01-01)</b></td><td class="num"><b>79</b></td><td class="num"><b>511</b></td><td>ตัดดัชนี DEFIUSDT; รวมเหรียญ Delisted ครบ</td></tr>
+  </tbody>
+</table>
+
+
+<div class="page-break"></div>
+<h1>บทที่ 3: วิธีการศึกษาและเหตุผลที่เลือก</h1>
+<h2>3.1 Log-Price Regression, หน่วย Hedge Ratio (&beta;) และการแปลงเป็นจำนวนเหรียญจริง</h2>
+<p>
+โมเดลทั้งหมดประมาณค่าบนพื้นที่ <b>Log-Price (<span class="mono">regression_space = log_price</span>)</b> เพื่อแก้ปัญหาความแปรปรวนไม่คงที่ (Heteroscedasticity) ของราคาคริปโตที่มีการเปลี่ยนแปลงหลายเท่าตัวตลอด 6 ปี โดยกำหนดสมการดุลยภาพและหน่วยของ Hedge Ratio อย่างชัดเจนในทุกตารางและกราฟ:
+</p>
+<div class="formula-box">
+  ln <i>P</i><sub>Y,t</sub> = &alpha;<sub>t</sub> + &beta;<sub>t</sub> ln <i>P</i><sub>X,t</sub> + &varepsilon;<sub>t</sub>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <b>หน่วยของ &beta;<sub>t</sub>: USD ของเหรียญ X ต่อ 1 USD ของเหรียญ Y</b>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <i>N</i><sub>Y</sub> = 2<i>C</i><sub>0</sub> / (1 + |&beta;<sub>t</sub>|), &nbsp; <i>N</i><sub>X</sub> = |&beta;<sub>t</sub>|&middot;<i>N</i><sub>Y</sub>, &nbsp; <i>q</i><sub>Y</sub> = <i>d</i>&middot;<i>N</i><sub>Y</sub>/<i>P</i><sub>Y</sub>, &nbsp; <i>q</i><sub>X</sub> = &minus;<i>d</i>&middot;<i>N</i><sub>X</sub>/<i>P</i><sub>X</sub>
+</div>
+<p>
+เมื่อจัดสรรหลักประกันตั้งต้น <i>C</i><sub>0</sub> ให้แต่ละคู่เหรียญ (ใช้ 65% ของทุน Sleeve เป็น Initial Margin 50% ของ Gross Notional <i>N</i><sub>Y</sub> + <i>N</i><sub>X</sub> และกันเงินสดสำรอง 35% ไว้รองรับการเติม Margin วันทำการแรกของเดือน) ระบบจะแปลงมูลค่า Notional เป็นจำนวนเหรียญจริง (<i>q</i><sub>Y</sub>, <i>q</i><sub>X</sub>) เพื่อคิดกำไรขาดทุน Mark-to-Market รายวัน, กระแสเงินสด Funding Rate (&minus;<i>q</i><sub>Y</sub><i>P</i><sub>Y,t</sub><i>f</i><sub>Y,t</sub> &minus; <i>q</i><sub>X</sub><i>P</i><sub>X,t</sub><i>f</i><sub>X,t</sub>), ค่าธรรมเนียม 2 ขา (8 bps/ขา/ด้าน) และอัตราส่วน Margin รายวันอย่างเที่ยงตรง (ตรวจสอบสมการอนุรักษ์เงินทุนทุกการรันผิดพลาด &lt; 10<sup>&minus;10</sup> USD)
+</p>
+
+<h2>3.2 สถาปัตยกรรม Walk-Forward 2 ชั้น และ 2 Method ที่เขียนเองจากสูตรคณิตศาสตร์</h2>
+<p>
+ระบบแยกการทำงานเป็น 2 ชั้นแบบ Causal 100%: <b>ชั้นที่ 1 (Quarterly Screening 180 วัน)</b> คัดกรองคู่เหรียญใน Sector เดียวกันทุกต้นไตรมาสด้วยเกณฑ์ 5 ขั้นตอน (F1 Active &ge; 98%, F2 Median Volume &ge; $5M/วัน, F3 Return Corr &ge; 0.50 และ 0.25 &le; &beta; &le; 4.0, F4 Engle-Granger p &le; 0.05, F5 AR(1) Half-Life 3&ndash;45 วัน) แล้วเลือก Top-5 คู่ที่ไม่มีเหรียญซ้ำและจำกัดไม่เกิน 2 คู่ต่อ Sector พร้อมคำนวณ Gregory-Hansen Model C/S (1996) เป็นตัววินิจฉัย Regime Shift และ <b>ชั้นที่ 2 (Daily Execution 60 วัน)</b> ประมาณค่า &beta;<sub>t</sub> และสัญญาณซื้อขายรายวันโดยไม่ใช้ข้อมูลอนาคต
+</p>
+<p>
+ใน <span class="mono">src/models.py</span> เขียนอัลกอริทึมหลัก <b>2 วิธีเองจากสูตรคณิตศาสตร์โดยตรง</b> (ห้ามเรียก <span class="mono">statsmodels</span> หรือ <span class="mono">np.linalg.lstsq</span>):
+(1) <b>OLS Regression, AR(1) Half-Life และ Rolling OLS (w=60)</b> จากสูตร Closed-Form Covariance/Mean พร้อม Exact Half-Life &minus;ln(2)/ln(1+&phi;); และ
+(2) <b>2-State 1D Kalman Filter</b> แทนสถานะ &theta;<sub>t</sub> = [&beta;<sub>t</sub>, &alpha;<sub>t</sub>]<sup>T</sup> ด้วยกระบวนการ Random Walk ความแปรปรวน Q = (&delta;/(1&minus;&delta;))I<sub>2</sub> และอัปเดต Covariance แบบ <b>Joseph Stabilized Form</b> เพื่อคงคุณสมบัติ Positive Semi-Definite ตลอด 1,200+ ก้าว ผลการทดสอบเทียบกับ Library มาตรฐาน (<span class="mono">statsmodels.api.OLS</span>, <span class="mono">RollingOLS</span>, <span class="mono">MLEModel</span>) บนข้อมูล Train ผ่านครบ <b>57/57 รายการ</b> ด้วยค่าคลาดเคลื่อนสูงสุดเพียง <b>1.35e-13</b> (OLS/Half-Life) และ <b>1.18e-11</b> (Kalman Filter; รายละเอียดครบในภาคผนวก ก)
+</p>
+
+<div class="table-caption">ตารางที่ 2: โครงสร้างชุดการทดลองช่วง Train (21 Configurations = Baseline + 3&times;2&times;2 Grid + 8 Kalman d=1e-6 Ablation)</div>
+<table>
+  <thead>
+    <tr>
+      <th>มิติการทดลอง (Experimental Axis)</th>
+      <th>ทางเลือกที่ทดสอบ</th>
+      <th>เหตุผลทางทฤษฎีและพารามิเตอร์ที่ล็อก</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Baseline (อ้างอิง)</b></td>
+      <td>Static Formation OLS + Symmetric Z-score</td>
+      <td>ใช้ &alpha;, &beta; คงที่จาก Formation 180 วัน เข้าที่ |Z| &ge; 2.0 ออกที่ Z = 0.0 ไม่มี Stop-loss</td>
+    </tr>
+    <tr>
+      <td><b>แกน 1: Model / Execution (3 แบบ)</b></td>
+      <td>Rolling OLS (60d) vs 1D Kalman Filter vs Kalman + Convex MPC</td>
+      <td>Rolling OLS ปรับ &beta;<sub>t</sub> ตามหน้าต่าง 60 วัน; Kalman ทดสอบทั้ง &delta;=10<sup>&minus;4</sup> (C5&ndash;C12) และสเกลเวลาเทียบเท่า 60 วัน &delta;=10<sup>&minus;6</sup> (C5b&ndash;C12b); Boyd MPC (2017) รวมต้นทุน L1 + Funding + Margin Buffer &ge; 25%</td>
+    </tr>
+    <tr>
+      <td><b>แกน 2: Entry/Exit Threshold (2 แบบ)</b></td>
+      <td>Symmetric Z-score (&plusmn;2.0 / 0.0) vs Asymmetric Quantiles</td>
+      <td>Asymmetric Rolling Empirical Quantiles (Q<sub>2.5%</sub>, Q<sub>97.5%</sub>, ออก Q<sub>50%</sub>; 60 วัน) รองรับการแจกแจงเบ้และหางหนาของคริปโต (Krauss &amp; St&uuml;binger, 2017)</td>
+    </tr>
+    <tr>
+      <td><b>แกน 3: Risk Control (2 แบบ)</b></td>
+      <td>No Stop-loss vs Leung-Li Stop/Regime-Break</td>
+      <td>ตัดขาดทุนเมื่อ |Z| &ge; 3.5 หรือ EG p &gt; 0.20 ร่วมกับ Half-Life &gt; 60 วัน และระงับการเข้าใหม่จนกว่าจะฟื้นตัว (Leung &amp; Li, 2015)</td>
+    </tr>
+  </tbody>
+</table>
+
+
+<div class="page-break"></div>
+<h1>บทที่ 4: ผลลัพธ์ช่วง Train และ Test เทียบกับ Baseline</h1>
+<h2>4.1 ผลการทดสอบช่วง Train ทั้ง 21 Configurations และการวิเคราะห์ Ablation</h2>
+<p>
+ตารางที่ 3 และรูปที่ 4 สรุปผลการทดสอบครบทั้ง 21 รอบในช่วง Train (2021-07-01 ถึง 2023-12-31, 914 วัน) โดย <b>C3_rolling_ols_asym_q_nostop</b> ทำผลงานดีที่สุดด้วย Sharpe Ratio <b>0.694</b>, ผลตอบแทนต่อปี <b>+14.98%</b>, Max DD <b>22.18%</b> และ Net PnL <b>+$41,850.51</b> เหนือกว่า Baseline (Sharpe 0.586, Max DD 33.53%, 12 Margin Breaches) อย่างชัดเจนทั้งด้านผลตอบแทนและการควบคุม Drawdown
+</p>
+
+<div class="table-caption">ตารางที่ 3ก: สรุปผลช่วง Train ครบทั้ง 21 Configurations (Log-Price | &beta;: USD of X per 1 USD of Y | &radic;365 | 8 bps/ขา + Real Funding)</div>
+<table class="dense">
+  <thead>
+    <tr>
+      <th class="ctr">#</th>
+      <th>Configuration</th>
+      <th class="num">Sharpe</th>
+      <th class="num">Ann Ret</th>
+      <th class="num">Max DD</th>
+      <th class="num">Net PnL</th>
+      <th class="num">Trades</th>
+      <th class="num">Hold(d)</th>
+      <th class="num">Breach</th>
+      <th class="num">Delev</th>
+    </tr>
+  </thead>
+  <tbody><tr class='highlight'><td class='ctr'>1</td><td class='mono'>Baseline_static_ols_sym_z</td><td class='num'>0.586</td><td class='num'>+14.38%</td><td class='num'>33.53%</td><td class='num'>+$39,996.34</td><td class='num'>68</td><td class='num'>37.6</td><td class='num'>12</td><td class='num'>10</td></tr><tr><td class='ctr'>2</td><td class='mono'>C1_rolling_ols_sym_z_nostop</td><td class='num'>0.578</td><td class='num'>+11.31%</td><td class='num'>26.16%</td><td class='num'>+$30,780.62</td><td class='num'>116</td><td class='num'>15.4</td><td class='num'>4</td><td class='num'>4</td></tr><tr><td class='ctr'>3</td><td class='mono'>C2_rolling_ols_sym_z_stop</td><td class='num'>0.047</td><td class='num'>-0.86%</td><td class='num'>26.69%</td><td class='num'>-$2,144.23</td><td class='num'>94</td><td class='num'>13.6</td><td class='num'>1</td><td class='num'>0</td></tr><tr class='highlight'><td class='ctr'>4</td><td class='mono'>C3_rolling_ols_asym_q_nostop</td><td class='num'>0.694</td><td class='num'>+14.98%</td><td class='num'>22.18%</td><td class='num'>+$41,850.51</td><td class='num'>158</td><td class='num'>13.8</td><td class='num'>4</td><td class='num'>4</td></tr><tr><td class='ctr'>5</td><td class='mono'>C4_rolling_ols_asym_q_stop</td><td class='num'>0.386</td><td class='num'>+5.79%</td><td class='num'>21.24%</td><td class='num'>+$15,126.05</td><td class='num'>129</td><td class='num'>12.1</td><td class='num'>1</td><td class='num'>0</td></tr><tr><td class='ctr'>6</td><td class='mono'>C5_kalman_sym_z_nostop</td><td class='num'>-0.223</td><td class='num'>-5.96%</td><td class='num'>23.80%</td><td class='num'>-$14,261.62</td><td class='num'>166</td><td class='num'>3.3</td><td class='num'>7</td><td class='num'>3</td></tr><tr><td class='ctr'>7</td><td class='mono'>C6_kalman_sym_z_stop</td><td class='num'>-0.549</td><td class='num'>-9.17%</td><td class='num'>28.42%</td><td class='num'>-$21,401.10</td><td class='num'>115</td><td class='num'>3.1</td><td class='num'>2</td><td class='num'>0</td></tr><tr><td class='ctr'>8</td><td class='mono'>C7_kalman_asym_q_nostop</td><td class='num'>-0.136</td><td class='num'>-4.64%</td><td class='num'>24.20%</td><td class='num'>-$11,215.12</td><td class='num'>212</td><td class='num'>3.6</td><td class='num'>5</td><td class='num'>2</td></tr><tr><td class='ctr'>9</td><td class='mono'>C8_kalman_asym_q_stop</td><td class='num'>-0.495</td><td class='num'>-8.32%</td><td class='num'>27.11%</td><td class='num'>-$19,538.84</td><td class='num'>139</td><td class='num'>3.3</td><td class='num'>1</td><td class='num'>0</td></tr><tr><td class='ctr'>10</td><td class='mono'>C9_kalman_mpc_sym_z_nostop</td><td class='num'>-0.447</td><td class='num'>-9.24%</td><td class='num'>25.53%</td><td class='num'>-$21,547.18</td><td class='num'>168</td><td class='num'>3.2</td><td class='num'>2</td><td class='num'>0</td></tr><tr><td class='ctr'>11</td><td class='mono'>C10_kalman_mpc_sym_z_stop</td><td class='num'>-0.707</td><td class='num'>-11.33%</td><td class='num'>30.78%</td><td class='num'>-$25,992.85</td><td class='num'>115</td><td class='num'>2.9</td><td class='num'>2</td><td class='num'>0</td></tr><tr><td class='ctr'>12</td><td class='mono'>C11_kalman_mpc_asym_q_nostop</td><td class='num'>-0.347</td><td class='num'>-7.92%</td><td class='num'>23.49%</td><td class='num'>-$18,674.28</td><td class='num'>217</td><td class='num'>3.3</td><td class='num'>1</td><td class='num'>0</td></tr><tr><td class='ctr'>13</td><td class='mono'>C12_kalman_mpc_asym_q_stop</td><td class='num'>-0.569</td><td class='num'>-9.16%</td><td class='num'>26.94%</td><td class='num'>-$21,375.22</td><td class='num'>140</td><td class='num'>3.1</td><td class='num'>1</td><td class='num'>0</td></tr><tr><td class='ctr'>14</td><td class='mono'>C5b_kalman_d1e6_sym_z_nostop</td><td class='num'>0.132</td><td class='num'>+0.36%</td><td class='num'>28.11%</td><td class='num'>+$891.83</td><td class='num'>113</td><td class='num'>12.8</td><td class='num'>6</td><td class='num'>3</td></tr><tr><td class='ctr'>15</td><td class='mono'>C6b_kalman_d1e6_sym_z_stop</td><td class='num'>-0.342</td><td class='num'>-7.34%</td><td class='num'>25.81%</td><td class='num'>-$17,379.52</td><td class='num'>89</td><td class='num'>10.8</td><td class='num'>2</td><td class='num'>1</td></tr><tr><td class='ctr'>16</td><td class='mono'>C7b_kalman_d1e6_asym_q_nostop</td><td class='num'>-0.209</td><td class='num'>-7.75%</td><td class='num'>32.35%</td><td class='num'>-$18,280.28</td><td class='num'>149</td><td class='num'>12.5</td><td class='num'>6</td><td class='num'>4</td></tr><tr><td class='ctr'>17</td><td class='mono'>C8b_kalman_d1e6_asym_q_stop</td><td class='num'>-0.482</td><td class='num'>-10.53%</td><td class='num'>30.72%</td><td class='num'>-$24,325.18</td><td class='num'>119</td><td class='num'>10.6</td><td class='num'>2</td><td class='num'>1</td></tr><tr><td class='ctr'>18</td><td class='mono'>C9b_kalman_mpc_d1e6_sym_z_nostop</td><td class='num'>-0.497</td><td class='num'>-11.42%</td><td class='num'>32.57%</td><td class='num'>-$26,181.84</td><td class='num'>124</td><td class='num'>10.5</td><td class='num'>2</td><td class='num'>0</td></tr><tr><td class='ctr'>19</td><td class='mono'>C10b_kalman_mpc_d1e6_sym_z_stop</td><td class='num'>-0.522</td><td class='num'>-9.34%</td><td class='num'>28.82%</td><td class='num'>-$21,762.82</td><td class='num'>92</td><td class='num'>9.4</td><td class='num'>1</td><td class='num'>0</td></tr><tr><td class='ctr'>20</td><td class='mono'>C11b_kalman_mpc_d1e6_asym_q_nostop</td><td class='num'>-0.682</td><td class='num'>-14.87%</td><td class='num'>34.03%</td><td class='num'>-$33,175.71</td><td class='num'>155</td><td class='num'>9.9</td><td class='num'>1</td><td class='num'>0</td></tr><tr><td class='ctr'>21</td><td class='mono'>C12b_kalman_mpc_d1e6_asym_q_stop</td><td class='num'>-0.724</td><td class='num'>-12.84%</td><td class='num'>32.44%</td><td class='num'>-$29,108.73</td><td class='num'>118</td><td class='num'>9.5</td><td class='num'>1</td><td class='num'>0</td></tr></tbody>
+</table>
+
+<div class="callout">
+  <b>ข้อค้นพบเชิงกลไกจาก Ablation 3 แกน (First-Principles Findings):</b>
+  (1) <b>Asymmetric Quantiles ชนะ Symmetric Z-score 6/6 คู่</b> ในกริดเริ่มต้น (+0.117 Sharpe สำหรับ Rolling OLS: C3 0.694 vs C1 0.578) เพราะขอบเขตเชิงประจักษ์ Q<sub>2.5%</sub>/Q<sub>97.5%</sub> ปรับตัวตามความเบ้และหางหนาของ Spread คริปโตได้ดีกว่าสมมติฐาน Gaussian;
+  (2) <b>Kalman Filter Innovation Whitening:</b> การใช้ &delta; = 10<sup>&minus;4</sup> (C5&ndash;C12) ทำให้ค่า &beta;<sub>t</sub>, &alpha;<sub>t</sub> วิ่งไล่ราคาเร็วเกินไปจนดูดซับสัญญาณ Mean-Reversion (Hold เหลือเพียง 3.3 วัน) เมื่อปรับสเกลเวลาให้สมมูล 60 วัน (&delta; = 10<sup>&minus;6</sup>, C5b) ระยะถือฟื้นเป็น 12.8 วันและ Sharpe เพิ่มขึ้น +0.355 (จาก -0.223 เป็น 0.132) แต่ยังแพ้ Rolling OLS เพราะ Random-Walk &alpha;<sub>t</sub> ปรับตามระดับ Spread ช้ากว่าหน้าต่าง 60 วัน;
+  (3) <b>Boyd MPC Risk Control:</b> ทุกการรันที่มี MPC (<b>8/8 รอบ: C9&ndash;C12 และ C9b&ndash;C12b</b>) ลดจำนวน Forced Deleveraging ลงเหลือ <b>0 ครั้ง</b> อย่างสมบูรณ์ แต่การลดขนาดสถานะล่วงหน้าลด Price Alpha ในข้อมูลรายวัน; และ
+  (4) <b>Regime Robustness ช่วง Train:</b> Baseline ทำกำไรเกือบทั้งหมดในปี 2021-H2 (+$53,911) แต่ขาดทุนทั้งในปี 2022 (&minus;$6,160) และ 2023 (&minus;$7,755) ตรงข้ามกับ C3 ที่ทำกำไรแข็งแกร่งช่วง Crypto Winter 2022 (+$42,228, SR 1.609) และยังคงบวกในปี 2023 (+$8,424, SR 0.381)
+</div>
+
+<div class="figure-block">
+  <img src="file:///C:/Users/BMW%20SERVICE/orca/workspaces/quantcu-2026-crypto-stat-arb/Quant-Developer-TDD-Builder/results/figures/fig4_train_ablation_and_dsr.png" alt="Train 21-Trial Ablation and DSR">
+  <div class="figure-caption"><b>รูปที่ 4:</b> ผลการทดสอบช่วง Train ทั้ง 21 รอบเปรียบเทียบกับเกณฑ์ Null Multiple-Testing SR* = 0.862 (ซ้าย) และแผนภาพ Risk&ndash;Return แยกตามตระกูลโมเดลพร้อมแสดงผล Boyd MPC ที่เกิด Forced Deleveraging 0/8 ครั้ง (ขวา)</div>
+</div>
+
+<div class="table-caption">ตารางที่ 3ค: ผลลัพธ์แยกตามสภาวะตลาดช่วง Train (2021-H2 / 2022 Crypto Winter / 2023 Recovery | Additivity คลาดเคลื่อน 0.00 USD)</div>
+<table class="dense">
+  <thead>
+    <tr><th>กลยุทธ์</th><th>ช่วงสภาวะตลาด (Train Regime)</th><th class="num">วัน</th><th class="num">Total Ret</th><th class="num">Sharpe</th><th class="num">Max DD</th><th class="num">Breaches</th><th class="num">Net PnL</th></tr>
+  </thead>
+  <tbody><tr><td><b>Baseline</b></td><td>2021-H2 (Bull / Alt Rotation)</td><td class='num'>184</td><td class='num'>+53.91%</td><td class='num'>3.384</td><td class='num'>10.21%</td><td class='num'>2</td><td class='num'><b>+$53,910.75</b></td></tr><tr><td><b>Baseline</b></td><td>2022 (Crypto Winter / LUNA-FTX)</td><td class='num'>365</td><td class='num'>-4.00%</td><td class='num'>0.041</td><td class='num'>23.63%</td><td class='num'>7</td><td class='num'><b>-$6,159.62</b></td></tr><tr><td><b>Baseline</b></td><td>2023 (Recovery / Low Vol)</td><td class='num'>365</td><td class='num'>-5.25%</td><td class='num'>-0.003</td><td class='num'>31.42%</td><td class='num'>3</td><td class='num'><b>-$7,754.80</b></td></tr><tr><td><b>C3</b></td><td>2021-H2 (Bull / Alt Rotation)</td><td class='num'>184</td><td class='num'>-8.80%</td><td class='num'>-0.616</td><td class='num'>18.51%</td><td class='num'>1</td><td class='num'><b>-$8,801.39</b></td></tr><tr><td><b>C3</b></td><td>2022 (Crypto Winter / LUNA-FTX)</td><td class='num'>365</td><td class='num'>+46.30%</td><td class='num'>1.609</td><td class='num'>22.18%</td><td class='num'>1</td><td class='num'><b>+$42,227.55</b></td></tr><tr><td><b>C3</b></td><td>2023 (Recovery / Low Vol)</td><td class='num'>365</td><td class='num'>+6.31%</td><td class='num'>0.381</td><td class='num'>13.70%</td><td class='num'>2</td><td class='num'><b>+$8,424.35</b></td></tr></tbody>
+</table>
+
+<h2>4.2 ผลลัพธ์ช่วง Out-of-Sample Test แบบรันครั้งเดียว (2024-01-01 ถึง 2026-11-30, Trial #22)</h2>
+<p>
+หลังลงทะเบียนความเสี่ยงและ Kill Rule ล่วงหน้า การทดสอบครั้งเดียวในช่วง Out-of-Sample (1,065 วัน, 12 ไตรมาส, 56 Pair-Quarters) ให้ผลลัพธ์ตรงไปตรงมาตามตารางที่ 3ข, ตารางที่ 4 และรูปที่ 1 แม้ทั้งสองกลยุทธ์จะขาดทุนสุทธิในตลาดปี 2024&ndash;2026 แต่ <b>C3 ชนะ Baseline อย่างขาดลอยทุกปีและทุกมิติ</b> (Sharpe -0.535 vs -1.051, รักษาเงินทุนได้มากกว่า +$27,014.93, Win Rate 61.8% vs 50.0%) และ Kill Rule ที่ตั้งล่วงหน้าทำงานวันที่ 2025-06-28 ช่วยจำกัดขาดทุนรวมเหลือ -31.25% (รักษาเงินสดเพิ่ม +$4,262.98)
+</p>
+
+<div class="table-caption">ตารางที่ 3ข: สรุปผล One-Shot Out-of-Sample Test (2024-01-01 ถึง 2026-11-30 | ทุนตั้งต้น $100,000 | Equity Conservation &lt; 10<sup>&minus;10</sup> USD)</div>
+<table class="dense">
+  <thead>
+    <tr>
+      <th>กลยุทธ์ (OOS 1,065 วัน)</th>
+      <th class="num">Sharpe</th>
+      <th class="num">Ann Ret</th>
+      <th class="num">Total Ret</th>
+      <th class="num">Max DD</th>
+      <th class="num">Price PnL</th>
+      <th class="num">Funding</th>
+      <th class="num">Fees</th>
+      <th class="num">Net PnL</th>
+      <th class="num">Final Eq</th>
+      <th class="num">Trades</th>
+      <th class="num">Win%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="highlight">
+      <td><b>C3 (Unstopped, Trial #22)</b></td>
+      <td class="num">-0.535</td>
+      <td class="num">-13.96%</td>
+      <td class="num">-35.52%</td>
+      <td class="num">42.19%</td>
+      <td class="num">-$25,858.16</td>
+      <td class="num">-$3,894.32</td>
+      <td class="num">-$5,764.43</td>
+      <td class="num">-$35,516.91</td>
+      <td class="num">$64,483.09</td>
+      <td class="num">170</td>
+      <td class="num">61.8%</td>
+    </tr>
+    <tr>
+      <td><b>C3 (Kill-Stopped 2025-06-28)</b></td>
+      <td class="num">-0.654</td>
+      <td class="num">-12.05%</td>
+      <td class="num">-31.25%</td>
+      <td class="num">34.02%</td>
+      <td class="ctr">&mdash;</td>
+      <td class="ctr">&mdash;</td>
+      <td class="num">(+$18.25 liq)</td>
+      <td class="num">-$31,253.93</td>
+      <td class="num">$68,746.07</td>
+      <td class="num">90</td>
+      <td class="ctr">&mdash;</td>
+    </tr>
+    <tr>
+      <td>Baseline_static_ols_sym_z</td>
+      <td class="num">-1.051</td>
+      <td class="num">-28.57%</td>
+      <td class="num">-62.53%</td>
+      <td class="num">67.36%</td>
+      <td class="num">-$56,562.42</td>
+      <td class="num">-$3,790.89</td>
+      <td class="num">-$2,178.53</td>
+      <td class="num">-$62,531.84</td>
+      <td class="num">$37,468.16</td>
+      <td class="num">70</td>
+      <td class="num">50.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="table-caption">ตารางที่ 4: ผลลัพธ์แยกตามปีช่วง Out-of-Sample (ตรวจสอบ PnL Additivity คลาดเคลื่อน 0.00 USD &lt; 10<sup>&minus;10</sup> ทั้ง C3 และ Baseline)</div>
+<table class="dense">
+  <thead>
+    <tr>
+      <th>กลยุทธ์</th>
+      <th>ปี / ช่วงเวลา</th>
+      <th class="num">วัน</th>
+      <th class="num">Total Ret</th>
+      <th class="num">Sharpe</th>
+      <th class="num">Max DD</th>
+      <th class="num">Price PnL</th>
+      <th class="num">Funding</th>
+      <th class="num">Fees</th>
+      <th class="num">Net PnL</th>
+    </tr>
+  </thead>
+  <tbody><tr><td><b>C3</b></td><td>2024 (OOS Year 1)</td><td class='num'>366</td><td class='num'>-21.42%</td><td class='num'>-0.845</td><td class='num'>32.89%</td><td class='num'>-$19,109.39</td><td class='num'>+$229.93</td><td class='num'>-$2,541.53</td><td class='num'><b>-$21,420.99</b></td></tr><tr><td><b>C3</b></td><td>2025 (OOS Year 2)</td><td class='num'>365</td><td class='num'>-12.50%</td><td class='num'>-0.511</td><td class='num'>22.82%</td><td class='num'>-$7,509.77</td><td class='num'>-$621.14</td><td class='num'>-$1,690.15</td><td class='num'><b>-$9,821.06</b></td></tr><tr><td><b>C3</b></td><td>2026 YTD (Jan-Nov 2026)</td><td class='num'>334</td><td class='num'>-6.22%</td><td class='num'>-0.192</td><td class='num'>22.05%</td><td class='num'>+$761.01</td><td class='num'>-$3,503.11</td><td class='num'>-$1,532.75</td><td class='num'><b>-$4,274.85</b></td></tr><tr><td><b>Baseline</b></td><td>2024 (OOS Year 1)</td><td class='num'>366</td><td class='num'>-30.68%</td><td class='num'>-0.893</td><td class='num'>42.61%</td><td class='num'>-$29,704.57</td><td class='num'>+$223.79</td><td class='num'>-$1,197.18</td><td class='num'><b>-$30,677.96</b></td></tr><tr><td><b>Baseline</b></td><td>2025 (OOS Year 2)</td><td class='num'>365</td><td class='num'>-27.50%</td><td class='num'>-1.144</td><td class='num'>29.93%</td><td class='num'>-$17,935.27</td><td class='num'>-$550.08</td><td class='num'>-$579.10</td><td class='num'><b>-$19,064.45</b></td></tr><tr><td><b>Baseline</b></td><td>2026 YTD (Jan-Nov 2026)</td><td class='num'>334</td><td class='num'>-25.45%</td><td class='num'>-1.245</td><td class='num'>26.99%</td><td class='num'>-$8,922.58</td><td class='num'>-$3,464.60</td><td class='num'>-$402.24</td><td class='num'><b>-$12,789.43</b></td></tr></tbody>
+</table>
+
+<div class="callout warn">
+  <b>ข้อสังเกตสำคัญ 2 ประการจากช่วง OOS:</b>
+  (1) <b>Negative Sharpe Paradox ของ Kill-Stopped Curve:</b> แม้แบบ Kill-Stopped จะขาดทุนน้อยกว่า (Net &minus;$31,254 vs &minus;$35,517) และ Max DD ต่ำกว่า (34.02% vs 42.19%) แต่มี Sharpe ติดลบมากกว่า (&minus;0.654 vs &minus;0.535) เนื่องจากเมื่อถือเงินสดนิ่ง 520 วันหลังวันที่ 2025-06-28 ค่าตัวหารความผันผวนรายวัน (&sigma;<sub>r</sub>) หดตัวแรงกว่าตัวเศษผลตอบแทนเฉลี่ย (&mu;<sub>r</sub>) ทำให้ &mu;<sub>r</sub>/&sigma;<sub>r</sub> ติดลบมากขึ้นเมื่อ &mu;<sub>r</sub> &lt; 0 จึงต้องประเมินร่วมกับ Max DD และ Final Cash เสมอ;
+  (2) <b>Perpetual Funding Drag ปี 2026 YTD:</b> C3 สร้าง Price PnL เป็นบวกได้ถึง <b>+$761.01</b> แต่ถูก Funding Rate (&minus;$3,503.11) และค่าธรรมเนียม (&minus;$1,532.75) ดึงผลสุทธิลงเป็น &minus;$4,274.85
+</div>
+
+<div class="figure-block solo">
+  <img src="file:///C:/Users/BMW%20SERVICE/orca/workspaces/quantcu-2026-crypto-stat-arb/Quant-Developer-TDD-Builder/results/figures/fig1_equity_and_drawdown.png" alt="Train vs OOS Equity and Drawdown">
+  <div class="figure-caption"><b>รูปที่ 1:</b> เปรียบเทียบ Equity และ Underwater Drawdown ช่วง Train (ซ้าย) กับ One-Shot OOS Test (ขวา; รีเซ็ตทุนตั้งต้น $100,000 แยกแผงไม่เชื่อมต่อเส้น) แสดงแถบวิกฤต เม.ย. 2025, เส้น Kill Rule &minus;33.27% และจุดหยุดกลยุทธ์ 2025-06-28</div>
+</div>
+
+
+<div class="page-break"></div>
+<h1>บทที่ 5: การตรวจสอบความน่าเชื่อถือ (Credible Backtesting)</h1>
+<h2>5.1 การทดสอบ Look-Ahead Bias (+1 Bar Contrast) และ Placebo Permutation</h2>
+<p>
+เพื่อพิสูจน์ว่า Engine จำลองการเทรดไม่มี Look-Ahead Bias แอบแฝง เราทำการทดสอบ 2 รูปแบบบนข้อมูล Train:
+(1) <b>Intentional 1-Bar Look-Ahead Test:</b> จงใจเลื่อนสัญญาณตัดสินใจ (Spread, Z-score, Quantiles) ไปข้างหน้า 1 วัน (<span class="mono">.shift(-1)</span>) ขณะที่ยังเข้าซื้อขายที่ราคาปิดวัน <i>t</i> และรับผล MTM ช่วง <i>t &rarr; t+1</i> ผลปรากฏว่า Sharpe ของ C3 พังลงทันทีจาก <b>+0.694</b> เหลือ <b>-3.872</b> (&Delta;Sharpe = <b>-4.566</b>) และ Baseline ลดจาก +0.586 เหลือ -1.532 <b>คำอธิบายเชิงกลไก:</b> สำหรับกลยุทธ์ Contrarian Mean-Reversion การแอบดูว่า Spread พรุ่งนี้ (<i>t+1</i>) ทะลุต่ำกว่า Q<sub>2.5%</sub> แล้วชิงเปิด Long ตั้งแต่วันนี้ (<i>t</i>) จะบังคับให้พอร์ตต้อง "รับแรงกระแทกขาลง <i>t &rarr; t+1</i>" ที่ทำให้เกิดสัญญาณนั้นเต็มๆ และชิงปิดสถานะก่อนการดีดกลับ การเปลี่ยนแปลงขนาดมหึมานี้ยืนยันความไวต่อเวลาแบบ 1-bar Causal Timing อย่างสมบูรณ์; และ
+(2) <b>Signal Circular-Shift Placebo (50 Permutations, seed=42):</b> เมื่อหมุนเลื่อนสัญญาณภายในแต่ละไตรมาสแบบสุ่ม C3 ทำผลงานเหนือกว่า Placebo ครบทั้ง <b>50/50 รอบ</b> (Placebo Mean -0.196, Max 0.625, <b>p = 0.0196 &lt; 0.05</b>) ยืนยันทักษะจังหวะเข้าออกจริงในช่วง Train ขณะที่ C4 (ใส่ Stop-loss) ไม่ผ่านนัยสำคัญ (6/50, p = 0.1373)
+</p>
+
+<div class="table-caption">ตารางที่ 5ก: การทดสอบจงใจใส่ 1-Bar Look-Ahead Bias (Contrarian Timing Sensitivity, ช่วง Train)</div>
+<table>
+  <thead>
+    <tr>
+      <th>Configuration</th>
+      <th class="num">Causal Sharpe</th>
+      <th class="num">Look-Ahead (+1d)</th>
+      <th class="num">&Delta; Sharpe</th>
+      <th class="num">Causal Net PnL</th>
+      <th class="num">Look-Ahead Net PnL</th>
+    </tr>
+  </thead>
+  <tbody><tr><td class='mono'>Baseline_static_ols_sym_z</td><td class='num'>0.586</td><td class='num'>-1.532</td><td class='num'><b>-2.118</b></td><td class='num'>+$39,996.34</td><td class='num'>-$76,903.91</td></tr><tr><td class='mono'>C3_rolling_ols_asym_q_nostop</td><td class='num'>0.694</td><td class='num'>-3.872</td><td class='num'><b>-4.566</b></td><td class='num'>+$41,850.51</td><td class='num'>-$94,917.44</td></tr><tr><td class='mono'>C4_rolling_ols_asym_q_stop</td><td class='num'>0.386</td><td class='num'>-3.470</td><td class='num'><b>-3.855</b></td><td class='num'>+$15,126.05</td><td class='num'>-$81,448.80</td></tr></tbody>
+</table>
+
+<h2>5.2 Multiple Testing และ Deflated Sharpe Ratio (Bailey &amp; L&oacute;pez de Prado, 2014)</h2>
+<p>
+ทุกการทดลองช่วง Train ทั้ง 21 รอบถูกบันทึกไว้ครบโดยไม่ลบตัวที่แพ้ เพื่อคำนวณ <b>Deflated Sharpe Ratio (DSR)</b> ซึ่งปรับค่าตามจำนวน Trial จริง (N=21, ค่าเกณฑ์ Null สูงสุดที่คาดหวัง <b>SR* = 0.862</b>; หากคิดเฉพาะกริดเริ่มต้น N=13 จะได้ SR* = 0.846 และ DSR ของ C3 = 0.4065) รวมถึง Skewness และ Raw Kurtosis ของผลตอบแทนรายวัน แม้ C3 จะมี DSR สูงสุดในทุกโมเดลที่ <b>0.3971</b> (PSR(&gt;0) = 0.8605) แต่ยังต่ำกว่าเกณฑ์ความมั่นใจ 0.95 &mdash; ซึ่งเป็นคำเตือนล่วงหน้าว่าผลบวกช่วง Train 2.5 ปียังเสี่ยงต่อการเสื่อมสภาพใน OOS ซึ่งต่อมาก็เกิดขึ้นจริงใน Trial #22
+</p>
+
+<div class="table-caption">ตารางที่ 5ข: Deflated Sharpe Ratio (N=21 Train Trials; Log-Price | &beta;: USD/USD | &radic;365)</div>
+<table class="dense">
+  <thead>
+    <tr>
+      <th>Configuration</th>
+      <th class="num">SR (Ann)</th>
+      <th class="num">SR* Null</th>
+      <th class="num">Skew</th>
+      <th class="num">Raw Kurt</th>
+      <th class="num">PSR(&gt;0)</th>
+      <th class="num">z<sub>DSR</sub></th>
+      <th class="num">DSR (N=21)</th>
+    </tr>
+  </thead>
+  <tbody><tr><td class='mono'>Baseline_static_ols_sym_z</td><td class='num'>0.586</td><td class='num'>0.862</td><td class='num'>-0.69</td><td class='num'>22.73</td><td class='num'>0.8199</td><td class='num'>-0.430</td><td class='num'><b>0.3335</b></td></tr><tr><td class='mono'>C1_rolling_ols_sym_z_nostop</td><td class='num'>0.578</td><td class='num'>0.862</td><td class='num'>-0.93</td><td class='num'>19.57</td><td class='num'>0.8157</td><td class='num'>-0.442</td><td class='num'><b>0.3292</b></td></tr><tr class='highlight'><td class='mono'>C3_rolling_ols_asym_q_nostop</td><td class='num'>0.694</td><td class='num'>0.862</td><td class='num'>-0.67</td><td class='num'>15.98</td><td class='num'>0.8605</td><td class='num'>-0.261</td><td class='num'><b>0.3971</b></td></tr><tr><td class='mono'>C4_rolling_ols_asym_q_stop</td><td class='num'>0.386</td><td class='num'>0.862</td><td class='num'>-1.60</td><td class='num'>28.38</td><td class='num'>0.7257</td><td class='num'>-0.740</td><td class='num'><b>0.2297</b></td></tr><tr><td class='mono'>C5b_kalman_d1e6_sym_z_nostop</td><td class='num'>0.132</td><td class='num'>0.862</td><td class='num'>-4.68</td><td class='num'>69.61</td><td class='num'>0.5813</td><td class='num'>-1.136</td><td class='num'><b>0.1281</b></td></tr></tbody>
+</table>
+
+<h2>5.3 ความไวต่อต้นทุนการเทรด (0&ndash;35 bps) และความเครียด Funding Rate (0&times;/1&times;/2&times;)</h2>
+<p>
+จากรูปที่ 5 ในช่วง Train กลยุทธ์ C3 ยังคงเอาชนะ Baseline ได้ทั้งที่ต้นทุนฐาน <b>8 bps/ขา</b> (Sharpe 0.694 vs 0.586) และที่ <b>ต้นทุน 2 เท่า (16 bps/ขา)</b> (Sharpe 0.579 vs 0.547) โดยมี <b>Break-Even Cost เทียบ Baseline ที่ต้นทุนเท่ากันสูงถึง 19.33 bps/ขา</b> (&gt; 2.4&times; ของต้นทุนฐาน) และยังคงเป็นบวกแม้ที่ 35 bps/ขา (SR 0.304) ส่วนในช่วง OOS แม้ลดต้นทุนเหลือ <b>0 bps</b> ค่า Sharpe ของ C3 ก็ยังติดลบที่ <b>&minus;0.418</b> (Baseline &minus;1.012) ซึ่งพิสูจน์ว่าการขาดทุนช่วง OOS เกิดจาก <b>Regime &amp; Cointegration Decay ไม่ใช่แค่ค่าธรรมเนียม</b> ขณะที่ Funding Rate จริงสร้างแรงกดดันชัดเจน (OOS C3 จ่าย Funding &minus;$3,894 ที่ 1&times; และ &minus;$8,059 ที่ 2&times;) แต่ C3 ก็ยังคงเหนือกว่า Baseline ในทุกสถานการณ์ (0&times;, 1&times;, 2&times;)
+</p>
+
+<div class="table-caption">ตารางที่ 5ค: สรุป Sharpe Ratio ภายใต้ระดับต้นทุนซื้อขาย (0 / 8 / 16 / 25 bps/ขา) และ Funding Stress (0&times; / 2&times;) ทั้งช่วง Train และ OOS</div>
+<table class="dense">
+  <thead>
+    <tr>
+      <th>ช่วงเวลา | กลยุทธ์</th>
+      <th class="num">0 bps</th>
+      <th class="num">8 bps (Base)</th>
+      <th class="num">16 bps (2&times;)</th>
+      <th class="num">25 bps</th>
+      <th class="num">0&times; Fund</th>
+      <th class="num">2&times; Fund</th>
+      <th class="ctr">BE vs Baseline</th>
+    </tr>
+  </thead>
+  <tbody><tr class='highlight'><td>Train (2021&ndash;2023) | <b>C3</b></td><td class='num'>0.810</td><td class='num'><b>0.694</b></td><td class='num'>0.579</td><td class='num'>0.449</td><td class='num'>0.780</td><td class='num'>0.612</td><td class='ctr'>19.33 bps</td></tr><tr><td>Train (2021&ndash;2023) | <b>Baseline</b></td><td class='num'>0.625</td><td class='num'><b>0.586</b></td><td class='num'>0.547</td><td class='num'>0.503</td><td class='num'>0.565</td><td class='num'>0.580</td><td class='ctr'>&mdash;</td></tr><tr class='highlight'><td>OOS (2024&ndash;2026) | <b>C3</b></td><td class='num'>-0.418</td><td class='num'><b>-0.535</b></td><td class='num'>-0.653</td><td class='num'>-0.785</td><td class='num'>-0.450</td><td class='num'>-0.601</td><td class='ctr'>ชนะทุกช่วง 0&ndash;25 bps</td></tr><tr><td>OOS (2024&ndash;2026) | <b>Baseline</b></td><td class='num'>-1.012</td><td class='num'><b>-1.051</b></td><td class='num'>-1.091</td><td class='num'>-1.135</td><td class='num'>-0.971</td><td class='num'>-1.131</td><td class='ctr'>&mdash;</td></tr></tbody>
+</table>
+
+<div class="figure-block solo">
+  <img src="file:///C:/Users/BMW%20SERVICE/orca/workspaces/quantcu-2026-crypto-stat-arb/Quant-Developer-TDD-Builder/results/figures/fig5_cost_and_funding_sensitivity.png" alt="Cost Sensitivity and Funding Stress">
+  <div class="figure-caption"><b>รูปที่ 5:</b> ความไวต่อต้นทุนการซื้อขายต่อขา (ซ้าย: Train 0&ndash;35 bps และ OOS 0&ndash;25 bps แสดง Break-Even 19.33 bps) และความเครียดของ Funding Rate 0&times;/1&times;/2&times; ณ 8 bps/ขา (ขวา)</div>
+</div>
+
+
+<div class="page-break"></div>
+<h1>บทที่ 6: การวัดความเสี่ยง, Risk Limit, Kill Rule และผลช่วงวิกฤต</h1>
+<h2>6.1 การสอบเทียบ Pre-Registered Risk Limits และการทำงานของ Kill Rule</h2>
+<p>
+ก่อนปลดล็อกข้อมูล Test เราลงทะเบียนเพดานความเสี่ยง (Pre-Registered Risk Limits) จากช่วง Train ไว้ในระบบอย่างถาวร ประกอบด้วย Daily VaR 95% = <b>1.90%</b>, Daily ES 95% = <b>3.04%</b>, Position Sizing คงที่ (Top-5 Non-Overlapping Pairs, วางเงิน 65% ของทุน Sleeve เป็น Margin 50% และสำรองเงินสด 35%) และ <b>Kill Rule: หยุดกลยุทธ์ถาวรและปิดทุกสถานะเป็นเงินสดทันทีหาก OOS Drawdown เกิน 33.27% (1.5&times; Train Max DD ที่ 22.18%)</b>
+</p>
+<p>
+ผลสอบเทียบใน OOS 1,065 วัน (ตารางที่ 6ก) ชี้ให้เห็นประสิทธิภาพที่โดดเด่นของกรอบบริหารความเสี่ยง: (ก) ค่า <b>Daily VaR 95% ที่ประเมินจาก Train แม่นยำมาก</b> โดยมีวันขาดทุนทะลุ 1.90% เพียง <b>49/1065 วัน (4.60%)</b> ใกล้เคียงค่าทฤษฎี 5.0% (Realized OOS VaR95 = 1.85%) ขณะที่ Baseline ทะลุถึง 65 วัน (6.10%); และ (ข) <b>Kill Rule ทำงานตามเงื่อนไขจริงในวันที่ 2025-06-28</b> เมื่อ DD แตะ 34.00% (&gt; 33.27%) โดยหักค่าปิดพอร์ต 8 bps เป็นเงิน $18.25 เหลือเงินสดสุทธิ <b>$68,746.07</b> ช่วยป้องกัน Drawdown ต่อเนื่องอีก 17 เดือน (สูงสุด 42.19%) และรักษาเงินสดได้เพิ่ม <b>+$4,262.98</b>
+</p>
+
+<div class="table-caption">ตารางที่ 6ก: การสอบเทียบ Pre-Registered Risk Limits ในช่วง One-Shot OOS (1,065 วัน | Kill Rule ทำงาน 2025-06-28)</div>
+<table class="dense">
+  <thead>
+    <tr>
+      <th>กลยุทธ์</th>
+      <th class="num">VaR95 (&gt;1.90%)</th>
+      <th class="num">Breach %</th>
+      <th class="num">ES95 (&gt;3.04%)</th>
+      <th class="num">OOS VaR95</th>
+      <th class="num">OOS ES95</th>
+      <th class="num">OOS Max DD (วันที่)</th>
+      <th class="ctr">เกิน 33.27%?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="highlight">
+      <td><b>C3 (Unstopped)</b></td>
+      <td class="num">49 / 1065</td>
+      <td class="num">4.60%</td>
+      <td class="num">20 (1.88%)</td>
+      <td class="num">1.85%</td>
+      <td class="num">3.23%</td>
+      <td class="num">42.19% (2026-09-27)</td>
+      <td class="ctr"><b>True (Kill)</b></td>
+    </tr>
+    <tr>
+      <td>Baseline_static_ols_sym_z</td>
+      <td class="num">65 / 1065</td>
+      <td class="num">6.10%</td>
+      <td class="num">25 (2.35%)</td>
+      <td class="num">2.05%</td>
+      <td class="num">3.82%</td>
+      <td class="num">67.36% (2026-11-14)</td>
+      <td class="ctr">True</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6.2 ผลช่วงวิกฤต เม.ย. 2025 (US Tariff Shock) และการปฏิบัติตามกฎ Margin 20%</h2>
+<p>
+ในช่วงวิกฤตสหรัฐฯ ประกาศภาษีนำเข้า (<b>2025-04-01 ถึง 2025-04-30</b>) ตลาดคริปโตเผชิญแรงเทขายพร้อมความผันผวนสูง ตารางที่ 6ข แสดงให้เห็นว่า C3 ขาดทุน <b>-6.63%</b> (-$5,130.78, Max DD 6.63%) โดยเกิด Margin Breach 1 ครั้ง (ต่ำสุด 18.06%) และไม่เกิด Forced Deleveraging เนื่องจากจังหวะดังกล่าวตรงกับรอยต่อต้นเดือนที่สามารถเติมเงินจาก Reserve Cash ได้ตามกฎ ส่วน Baseline ฟื้นตัวระยะสั้น +4.57% (จากฐานพอร์ตที่ตกลงไปอยู่ที่ $58,622 แล้ว) ก่อนจะร่วงต่อจนเหลือ $37,468 ในปลายปี 2026 ตลอดช่วง OOS ทั้ง 1,065 วัน C3 เกิด Margin Breach 16 ครั้ง, Forced Deleveraging 13 ครั้ง, เติมเงินต้นเดือน 20 ครั้ง (Min Pair Margin 10.63%) และไม่เกิด Delisting Settlement ขณะถือสถานะ (รูปที่ 2)
+</p>
+
+<div class="table-caption">ตารางที่ 6ข: ผลการดำเนินงานช่วงวิกฤต เม.ย. 2025 (2025-04-01 ถึง 2025-04-30) และสรุปกฎ Margin ธีม B ตลอดช่วง OOS</div>
+<table class="dense">
+  <thead>
+    <tr>
+      <th>กลยุทธ์</th>
+      <th class="num">Crisis Start Eq</th>
+      <th class="num">Crisis End Eq</th>
+      <th class="num">Crisis Ret</th>
+      <th class="num">Crisis Max DD</th>
+      <th class="num">Crisis Min MR</th>
+      <th class="num">OOS Breaches</th>
+      <th class="num">OOS Delev</th>
+      <th class="num">Top-Ups</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="highlight">
+      <td><b>C3 (Unstopped &amp; Kill-Stopped*)</b></td>
+      <td class="num">$77,331.93</td>
+      <td class="num">$72,201.15</td>
+      <td class="num">-6.63%</td>
+      <td class="num">6.63%</td>
+      <td class="num">18.06%</td>
+      <td class="num">16</td>
+      <td class="num">13</td>
+      <td class="num">20</td>
+    </tr>
+    <tr>
+      <td>Baseline_static_ols_sym_z</td>
+      <td class="num">$58,622.06</td>
+      <td class="num">$61,301.86</td>
+      <td class="num">+4.57%</td>
+      <td class="num">9.01%</td>
+      <td class="num">20.32%</td>
+      <td class="num">16</td>
+      <td class="num">14</td>
+      <td class="num">25</td>
+    </tr>
+  </tbody>
+</table>
+<div class="small-note">*หมายเหตุ: ช่วงวิกฤต เม.ย. 2025 เกิดก่อนวันที่ Kill Rule ทำงาน (2025-06-28) ดังนั้นผลของ C3 Unstopped และ C3 Kill-Stopped ในเดือน เม.ย. 2025 จึงเหมือนกันทุกประการ</div>
+
+<div class="figure-block">
+  <img src="file:///C:/Users/BMW%20SERVICE/orca/workspaces/quantcu-2026-crypto-stat-arb/Quant-Developer-TDD-Builder/results/figures/fig2_daily_margin_trajectory.png" alt="Daily Maintenance Margin Trajectory">
+  <div class="figure-caption"><b>รูปที่ 2:</b> ระดับ Maintenance Margin รายวันต่ำสุดของคู่ที่เปิดสถานะเทียบเส้นขั้นต่ำ 20% (สีแดง) และ 50% ตั้งต้น (เส้นประ) ทั้งช่วง Train (บน) และ OOS (ล่าง) โดยคงช่องว่างในวันที่ไม่มีสถานะเปิดอยู่จริง (ไม่เชื่อมเส้นข้ามวันที่ว่าง)</div>
+</div>
+
+
+<div class="page-break"></div>
+<h1>บทที่ 7: งานเพิ่มเฉพาะธีม B &mdash; Cointegration Persistence, Half-Life, Spread Dynamics และ P&amp;L ต่อรอบเทรด</h1>
+<h2>7.1 พลวัตของ Spread และ Time-Varying Hedge Ratio (&beta;<sub>t</sub> ในหน่วย USD/USD)</h2>
+<p>
+ภายใต้สมการ <span class="mono">log_price</span> และหน่วย Hedge Ratio <b>USD ของเหรียญ X ต่อ 1 USD ของเหรียญ Y</b> รูปที่ 3 เปรียบเทียบพฤติกรรมจริงของคู่เหรียญ C3 ในช่วง OOS ระหว่างคู่ทำกำไร <b>ALGOUSDT / EOSUSDT</b> (2024-Q3 ถึง Q4: 11 เทรด, Net PnL <b>+$6,870.25</b>) ที่ Spread แกว่งตัวภายในขอบเขต Q<sub>2.5%</sub>&ndash;Q<sub>97.5%</sub> และ Rolling OLS ปรับ &beta;<sub>t</sub> จาก 0.74 ขึ้นสู่ 1.61 ได้ทันท่วงที กับคู่ที่เกิด Structural Divergence รุนแรง <b>NEOUSDT / ATOMUSDT</b> (2024-Q2: 3 เทรด, <b>&minus;$7,107.40</b>; รวมทั้ง OOS 5 เทรด, &minus;$6,898.00) ซึ่ง Static Formation &beta; ค้างอยู่ที่ 1.22 ขณะที่ Rolling OLS ลดลงชนพื้น 0.25 ระหว่างการฉีกตัวของราคา
+</p>
+
+<div class="figure-block">
+  <img src="file:///C:/Users/BMW%20SERVICE/orca/workspaces/quantcu-2026-crypto-stat-arb/Quant-Developer-TDD-Builder/results/figures/fig3_spread_signals_and_hedge_ratio.png" alt="Spread Signals and Dynamic Hedge Ratio">
+  <div class="figure-caption"><b>รูปที่ 3:</b> เปรียบเทียบ Log-Price Spread พร้อมขอบเขต Rolling Quantile (แถวบน) และ Dynamic Hedge Ratio &beta;<sub>t</sub> หน่วย USD ของ X ต่อ 1 USD ของ Y ระหว่าง Rolling OLS, Static OLS และ 1D Kalman (แถวล่าง) ของคู่ ALGOUSDT/EOSUSDT (ซ้าย) และ NEOUSDT/ATOMUSDT (ขวา)</div>
+</div>
+
+<h2>7.2 การทดสอบ Cointegration ซ้ำในช่วง Out-of-Sample และความคงตัวของ Half-Life</h2>
+<p>
+เพื่อตอบคำถามบังคับของธีม B ว่า <i>"คู่เหรียญที่คัดจาก Formation ยังคง Cointegrated ในช่วง OOS หรือไม่ และ Half-Life สอดคล้องกับระยะถือจริงหรือไม่"</i> เราทดสอบคู่เหรียญทั้ง 56 Pair-Quarters ในช่วง OOS ซ้ำด้วยทั้ง Engle-Granger และ Gregory-Hansen Model C/S (รูปที่ 6) พบหลักฐานเชิงประจักษ์ที่ชัดเจนมาก:
+(1) <b>Static Engle-Granger ผ่านเพียง 3/56 (5.4%)</b> แทบเท่าความน่าจะเป็นสุ่ม 5% ขณะที่ <b>Gregory-Hansen Model C/S (ยอมให้มีจุดเปลี่ยนโครงสร้างของ &alpha;, &beta;) ผ่านถึง 12/56 (21.4%) &mdash; สูงกว่า EG ถึง 4 เท่า</b> ยืนยันว่าปัญหาหลักในคริปโตคือ Structural Regime Shift ของความสัมพันธ์ดุลยภาพ (เฉพาะช่วง 2025-Q2 US Tariff Shock ผ่าน 0/5 ทั้ง EG และ GH);
+(2) <b>Half-Life ขยายตัวมากกว่า 2 เท่า:</b> จาก Formation เฉลี่ย <b>4.72 วัน</b> (Median 3.93 วัน) เป็น Realized OOS เฉลี่ย <b>10.13 วัน</b> (Median 5.53 วัน) ส่งผลให้ระยะถือจริงของ C3 เฉลี่ย <b>15.18 วัน</b> (Baseline ลากยาวถึง <b>43.64 วัน</b>); และ
+(3) <b>การคงอยู่ระยะยาว (ตารางที่ 7ก):</b> คู่ Top-5 จากไตรมาสสุดท้ายของ Train (2023-10-01) คง Cointegration ตลอด 1,065 วันของ OOS เพียง <b>1/5 คู่</b> (<span class="mono">ZRXUSDT/1INCHUSDT</span>, EG p=0.0030, GH ADF*=&minus;5.40, HL 28.4 วัน) ขณะที่ <span class="mono">OCEANUSDT/FILUSDT</span> สิ้นสุดที่ 177 วันจากการควบรวม/เพิกถอนเหรียญ OCEAN
+</p>
+
+<div class="figure-block">
+  <img src="file:///C:/Users/BMW%20SERVICE/orca/workspaces/quantcu-2026-crypto-stat-arb/Quant-Developer-TDD-Builder/results/figures/fig6_oos_cointegration_and_halflife.png" alt="OOS Cointegration Decay and Half-Life Expansion">
+  <div class="figure-caption"><b>รูปที่ 6:</b> จำนวนคู่เหรียญที่ผ่าน EG เทียบกับ Gregory-Hansen C/S รายไตรมาสตลอด OOS 2024-Q1 ถึง 2026-Q4 (ซ้าย) และเปรียบเทียบ Mean/Median ของ Formation HL, Realized OOS HL และระยะถือจริงของ C3 กับ Baseline (ขวา)</div>
+</div>
+
+<div class="table-caption">ตารางที่ 7ก: การทดสอบความคงอยู่ระยะยาวของคู่ Top-5 ไตรมาสสุดท้ายช่วง Train (2023-10-01) ตลอดช่วง OOS (2024-01-01 ถึง 2026-11-30)</div>
+<table class="dense">
+  <thead>
+    <tr>
+      <th class="ctr">Rank</th>
+      <th>คู่เหรียญ (Y / X)</th>
+      <th>Sector</th>
+      <th class="num">Form EG p</th>
+      <th class="num">Form HL</th>
+      <th class="num">OOS Bars</th>
+      <th class="num">OOS EG p</th>
+      <th class="ctr">EG 5%</th>
+      <th class="num">GH ADF*</th>
+      <th class="num">OOS HL</th>
+    </tr>
+  </thead>
+  <tbody><tr><td class='ctr'>1</td><td class='mono'>IOTAUSDT / ICXUSDT</td><td>Layer-1 (Enterprise &amp; Legacy)</td><td class='num'>0.0000</td><td class='num'>9.1d</td><td class='num'>969</td><td class='num'>0.2557</td><td class='ctr'><b>FAIL</b></td><td class='num'>-4.25</td><td class='num'>79.9d</td></tr><tr><td class='ctr'>2</td><td class='mono'>OCEANUSDT / FILUSDT</td><td>Web3 Infra (Oracle, Storage, Compute)</td><td class='num'>0.0009</td><td class='num'>3.7d</td><td class='num'>177</td><td class='num'>0.7626</td><td class='ctr'><b>FAIL</b></td><td class='num'>-4.87</td><td class='num'>25.1d</td></tr><tr><td class='ctr'>3</td><td class='mono'>ONTUSDT / VETUSDT</td><td>Layer-1 (Enterprise &amp; Legacy)</td><td class='num'>0.0016</td><td class='num'>3.2d</td><td class='num'>1065</td><td class='num'>0.1513</td><td class='ctr'><b>FAIL</b></td><td class='num'>-4.20</td><td class='num'>39.6d</td></tr><tr class='highlight'><td class='ctr'>4</td><td class='mono'>ZRXUSDT / 1INCHUSDT</td><td>DeFi (DEX, Lending &amp; Yield)</td><td class='num'>0.0018</td><td class='num'>4.1d</td><td class='num'>1065</td><td class='num'>0.0030</td><td class='ctr'><b>PASS</b></td><td class='num'>-5.40</td><td class='num'>28.4d</td></tr><tr><td class='ctr'>5</td><td class='mono'>XMRUSDT / BTCUSDT</td><td>Payment, Store-of-Value &amp; PoW</td><td class='num'>0.0021</td><td class='num'>3.3d</td><td class='num'>1065</td><td class='num'>0.9471</td><td class='ctr'><b>FAIL</b></td><td class='num'>-4.06</td><td class='num'>244.8d</td></tr></tbody>
+</table>
+
+<h2>7.3 ตารางสรุป P&amp;L ต่อรอบเทรด (Per-Trade P&amp;L Breakdown &mdash; OOS C3, 170 เทรด)</h2>
+<p>
+การจำแนกรายการเทรดทั้ง 170 รอบของ C3 ในช่วง OOS ตามสาเหตุการปิดสถานะ (ตารางที่ 7ข; ดูรายการ Top 10 Winners และ Top 10 Losers ในภาคผนวก ค) เผยโครงสร้างผลตอบแทนที่สำคัญอย่างยิ่ง: <b>ใน 137 เทรด (80.6%) ที่ Spread กลับเข้าหาค่ากลางจริง (Mean Reversion) กลยุทธ์มี Win Rate สูงถึง 70.8% และทำกำไรสุทธิเป็นบวกถึง +$12,307.87</b> แต่ขาดทุนเกือบทั้งหมด (<b>&minus;$48,080.98</b>) กระจุกตัวอยู่ใน <b>32 เทรด (18.8%) ที่ไม่กลับตัวและถูกบังคับปิดเมื่อสิ้นไตรมาส (Quarter-End)</b> ซึ่งมี Win Rate เพียง 21.9% ตอกย้ำว่า "ความเสี่ยงหางซ้ายจากการไม่ Mean-Revert" คือหัวใจของความล้มเหลวระดับ Standalone
+</p>
+
+<div class="table-caption">ตารางที่ 7ข: สรุป P&amp;L ต่อรอบเทรดช่วง Out-of-Sample ของ C3 จำแนกตามสาเหตุการปิดสถานะ (จาก oos_trades_c3.csv)</div>
+<table class="dense">
+  <thead>
+    <tr>
+      <th>สาเหตุการปิดสถานะ (Exit Reason)</th>
+      <th class="num">จำนวนเทรด</th>
+      <th class="num">Win Rate</th>
+      <th class="num">Hold เฉลี่ย (วัน)</th>
+      <th class="num">Price PnL</th>
+      <th class="num">Funding PnL</th>
+      <th class="num">Fees (2 ขา)</th>
+      <th class="num">Net PnL รวม</th>
+    </tr>
+  </thead>
+  <tbody><tr><td>ปิดทำกำไร/กลับสู่ค่ากลาง (Mean Reversion)</td><td class='num'>137</td><td class='num'>70.8%</td><td class='num'>15.5</td><td class='num'>+$18,787.84</td><td class='num'>-$1,855.21</td><td class='num'>-$4,624.76</td><td class='num'><b>+$12,307.87</b></td></tr><tr><td>บังคับปิดสิ้นไตรมาส (Quarter-End)</td><td class='num'>32</td><td class='num'>21.9%</td><td class='num'>14.2</td><td class='num'>-$44,922.76</td><td class='num'>-$2,046.59</td><td class='num'>-$1,111.63</td><td class='num'><b>-$48,080.98</b></td></tr><tr><td>ปิดสิ้นสุดช่วงทดสอบ (End-of-Sample)</td><td class='num'>1</td><td class='num'>100.0%</td><td class='num'>4.0</td><td class='num'>+$276.76</td><td class='num'>+$7.49</td><td class='num'>-$28.04</td><td class='num'><b>+$256.21</b></td></tr><tr class='highlight'><td><b>รวมทั้งหมด (All OOS C3 Trades)</b></td><td class='num'>170</td><td class='num'>61.8%</td><td class='num'>15.2</td><td class='num'>-$25,858.16</td><td class='num'>-$3,894.32</td><td class='num'>-$5,764.43</td><td class='num'><b>-$35,516.91</b></td></tr></tbody>
+</table>
+
+
+<div class="page-break"></div>
+<h1>บทที่ 8: ข้อจำกัด เงื่อนไขหยุดใช้กลยุทธ์ และแนวทางพัฒนาต่อยอด</h1>
+<h2>8.1 ข้อจำกัดหลักของการศึกษา (Limitations)</h2>
+<ul>
+  <li><b>ความถี่รายวัน (1D 00:00 UTC) และ Intrabar Liquidation Blind Spot:</b> การประเมิน Margin ณ ราคาปิดวันละครั้งไม่สามารถจับไส้เทียน (Intrabar Wicks) ระหว่างวันได้ ในการเทรดจริงอาจเกิด Margin Call หรือ Liquidation ระหว่างวันก่อน 00:00 UTC หากไม่วาง Buffer เพิ่มเติม</li>
+  <li><b>การหดตัวของ Static Point-in-Time Cohort ปี 2021:</b> เพื่อรักษา Zero Survivorship Bias การล็อกเฉพาะเหรียญที่เปิดก่อน 2021-01-01 ทำให้จำนวนคู่ที่ผ่านเกณฑ์ในครึ่งหลังปี 2026 ลดเหลือเพียง 4 คู่ (2026-Q3) และ 2 คู่ (2026-Q4) จากการ Delist และสภาพคล่องที่ย้ายไปเหรียญรุ่นใหม่</li>
+  <li><b>สมมติฐาน Linear Slippage คงที่ (3 bps/ขา):</b> ต้นทุนจริงในช่วงตลาดตื่นตระหนก (เช่น เม.ย. 2025) สำหรับเหรียญ Altcoin ขนาดกลางมี Market Impact แบบไม่เชิงเส้นสูงกว่า 3 bps</li>
+  <li><b>ข้อจำกัดของ 2-State Kalman Filter:</b> การปล่อยให้ Intercept (&alpha;<sub>t</sub>) เป็น Random Walk ร่วมกับ &beta;<sub>t</sub> ทำให้ตัวกรองดูดซับการเบี่ยงเบนของ Spread ที่ควรใช้เป็นสัญญาณเทรด</li>
+</ul>
+
+<h2>8.2 เงื่อนไขการหยุดใช้กลยุทธ์และแนวทางพัฒนาต่อยอด (Kill Conditions &amp; Research Roadmap)</h2>
+<p>
+จากผลการทดสอบจริง การนำกลยุทธ์นี้ไปใช้งานต้องยึดเงื่อนไขหยุดทำงานอัตโนมัติ (Kill Criteria) 3 ข้อ ได้แก่ (1) Portfolio Drawdown เกิน 1.5&times; Train Max DD (&gt; 33.27% ซึ่งพิสูจน์แล้วว่าช่วยรักษาเงินสดใน OOS), (2) สัดส่วนคู่ที่ผ่าน Cointegration ในพอร์ตต่ำกว่า 20% ต่อเนื่อง 2 ไตรมาส และ (3) Net Funding Drag รายไตรมาสเกิน 50% ของ Gross Price Alpha สำหรับการพัฒนาต่อยอดสู่งานวิจัยรุ่นถัดไปเพื่อแก้ไขจุดอ่อนทั้ง 4 ประการ แนะนำแนวทางหลัก 4 ด้าน:
+</p>
+<ol>
+  <li><b>ยกระดับสู่ความถี่ 4 ชั่วโมง (4H Mid-Frequency):</b> สอดรับกับรอบเก็บ Funding Rate ทุก 8 ชั่วโมงของ Binance และลดระยะถือครองให้สั้นลงเพื่อหลีกเลี่ยงความเสี่ยง Regime Shift ระดับหลายสัปดาห์</li>
+  <li><b>คัดกรองด้วย Gregory-Hansen C/S ร่วมกับ Beta-Only Kalman Filter:</b> ตรึง &alpha; หรือใช้ Rolling Mean แยกจากการประมาณ &beta;<sub>t</sub> เพื่อป้องกัน Innovation Whitening และจับคู่ที่ทนทานต่อ Structural Break ได้แม่นยำขึ้น</li>
+  <li><b>Funding-Aware Convex MPC + Time-Stop ก่อนสิ้นไตรมาส:</b> ผนวกการพยากรณ์ Funding Rate เข้าใน Objective ของ Boyd MPC (2017) และเพิ่ม Time-Stop ตาม Half-Life (เช่น 2&times; Formation HL) เพื่อตัดความเสี่ยงหางซ้ายจากกลุ่ม Quarter-End (&minus;$48,081)</li>
+  <li><b>Rolling Point-in-Time Dynamic Universe:</b> เปิดรับเหรียญใหม่ที่เข้าตลาดครบ 180 วันและผ่านเกณฑ์สภาพคล่อง ณ วัน Rebalance นั้นๆ เพื่อแก้ปัญหาการหดตัวของ Cohort โดยยังคง Zero Survivorship Bias 100%</li>
+</ol>
+
+
+<div class="page-break"></div>
+<h1>รายการอ้างอิง (References)</h1>
+<p class="small-note">เอกสารวิชาการทั้ง 13 ฉบับได้รับการตรวจสอบ Metadata และ DOI ยืนยันผ่าน Crossref และ OpenAlex แล้วทุกฉบับ</p>
+<ol class="ref-list"><li>Gatev, E., Goetzmann, W. N., &amp; Rouwenhorst, K. G. (2006). Pairs Trading: Performance of a Relative-Value Arbitrage Rule. Review of Financial Studies, 19(3), 797–827. <span class='mono'>https://doi.org/10.1093/rfs/hhj020</span></li><li>Engle, R. F., &amp; Granger, C. W. J. (1987). Co-Integration and Error Correction: Representation, Estimation, and Testing. Econometrica, 55(2), 251. <span class='mono'>https://doi.org/10.2307/1913236</span></li><li>Avellaneda, M., &amp; Lee, J.-H. (2010). Statistical arbitrage in the US equities market. Quantitative Finance, 10(7), 761–782. <span class='mono'>https://doi.org/10.1080/14697680903124632</span></li><li>Bailey, D. H., &amp; López de Prado, M. (2014). The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality. The Journal of Portfolio Management, 40(5), 94–107. <span class='mono'>https://doi.org/10.3905/jpm.2014.40.5.094</span></li><li>Rad, H., Low, R. K. Y., &amp; Faff, R. (2016). The profitability of pairs trading strategies: distance, cointegration and copula methods. Quantitative Finance, 16(10), 1541–1558. <span class='mono'>https://doi.org/10.1080/14697688.2016.1164337</span></li><li>Bertram, W. K. (2010). Analytic solutions for optimal statistical arbitrage trading. Physica A: Statistical Mechanics and its Applications, 389(11), 2234–2243. <span class='mono'>https://doi.org/10.1016/j.physa.2010.01.045</span></li><li>Boyd, S., Diamond, S., Koh, K., Nystrup, P., Busseti, E., Kahn, R. N., &amp; Speth, J. (2017). Multi-Period Trading via Convex Optimization. Foundations and Trends® in Optimization, 3(1), 1–76. <span class='mono'>https://doi.org/10.1561/2400000023</span></li><li>He, S., Manela, A., Ross, O., &amp; von Wachter, V. (2022). Fundamentals of Perpetual Futures. SSRN Electronic Journal / arXiv:2212.06888. <span class='mono'>https://doi.org/10.2139/ssrn.4301150</span></li><li>Tadi, M., &amp; Kortchemski, I. (2021). Evaluation of dynamic cointegration-based pairs trading strategy in the cryptocurrency market. Studies in Economics and Finance, 38(5), 1054–1075. <span class='mono'>https://doi.org/10.1108/sef-12-2020-0497</span></li><li>de Moura, C. E., Pizzinga, A., &amp; Zubelli, J. (2016). A pairs trading strategy based on linear state space models and the Kalman filter. Quantitative Finance, 16(10), 1559–1573. <span class='mono'>https://doi.org/10.1080/14697688.2016.1164886</span></li><li>Gregory, A. W., &amp; Hansen, B. E. (1996). Residual-based tests for cointegration in models with regime shifts. Journal of Econometrics, 70(1), 99–126. <span class='mono'>https://doi.org/10.1016/0304-4076(69)41685-7</span></li><li>Leung, T., &amp; Li, X. (2015). Optimal Mean Reversion Trading with Transaction Costs and Stop-Loss Exit. International Journal of Theoretical and Applied Finance, 18(03), 1550020. <span class='mono'>https://doi.org/10.1142/s021902491550020x</span></li><li>Krauss, C., &amp; Stübinger, J. (2017). Non-linear dependence modelling with bivariate copulas: statistical arbitrage pairs trading on the S&amp;P 100. Applied Economics, 49(52), 5352–5369. <span class='mono'>https://doi.org/10.1080/00036846.2017.1305097</span></li><li>Binance Futures Historical Market Data &amp; USD-M Perpetual API (Daily Klines 00:00 UTC &amp; Historical Funding Rates, 2021&ndash;2026). <span class='mono'>https://data.binance.vision/</span> &amp; <span class='mono'>https://fapi.binance.com/</span></li></ol>
+
+
+<div class="page-break"></div>
+<h1>ภาคผนวก ก: ผลการเทียบ Method ที่เขียนเองกับ Library มาตรฐาน (57/57 PASS)</h1>
+<p class="small-note">ทดสอบบนข้อมูล Train (2021-01-01 ถึง 2023-12-31) เท่านั้น | Regression Space: <span class="mono">log_price</span> | หน่วย Hedge Ratio (&beta;): <b>USD of X per 1 USD of Y</b> | โค้ดใน <span class="mono">src/models.py</span> เขียนเอง 100% จากสูตรคณิตศาสตร์</p>
+<table class="dense allow-break">
+  <thead>
+    <tr>
+      <th>คู่เหรียญ</th>
+      <th>Method เขียนเอง</th>
+      <th>Reference Library</th>
+      <th>ตัวชี้วัด</th>
+      <th class="num">Max Abs Error</th>
+      <th class="num">Tol</th>
+      <th class="ctr">ผล</th>
+      <th class="num">&beta; (USD/USD)</th>
+      <th class="num">HL(d)</th>
+      <th class="num">Log-Lik</th>
+    </tr>
+  </thead>
+  <tbody><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>alpha</td><td class='num mono'>5.329e-15</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3276</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>beta</td><td class='num mono'>3.331e-16</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3276</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>residuals</td><td class='num mono'>7.105e-15</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3276</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>se_beta</td><td class='num mono'>3.469e-18</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3276</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>t_stat_beta</td><td class='num mono'>2.132e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3276</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>r_squared</td><td class='num mono'>1.110e-16</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3276</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>ols_regression</td><td class='mono'>numpy.linalg.lstsq</td><td class='mono'>beta</td><td class='num mono'>3.331e-16</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3276</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>estimate_half_life</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>phi</td><td class='num mono'>5.204e-18</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>—</td><td class='num'>50.06</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>estimate_half_life</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>half_life_days</td><td class='num mono'>0.000e+00</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>—</td><td class='num'>50.06</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>alpha</td><td class='num mono'>6.661e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.2163</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>beta</td><td class='num mono'>1.554e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.2163</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>r_squared</td><td class='num mono'>5.329e-15</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.2163</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>spread</td><td class='num mono'>6.040e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.2163</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>beta</td><td class='num mono'>2.010e-13</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3094</td><td class='num'>—</td><td class='num'>1828.29</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>alpha</td><td class='num mono'>1.590e-13</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3094</td><td class='num'>—</td><td class='num'>1828.29</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>spread_pred</td><td class='num mono'>6.306e-14</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3094</td><td class='num'>—</td><td class='num'>1828.29</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>innovation_var</td><td class='num mono'>9.159e-16</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3094</td><td class='num'>—</td><td class='num'>1828.29</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>p_cov</td><td class='num mono'>7.994e-15</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3094</td><td class='num'>—</td><td class='num'>1828.29</td></tr><tr><td class='mono'>ETHUSDT/SOLUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>log_likelihood</td><td class='num mono'>1.182e-11</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.3094</td><td class='num'>—</td><td class='num'>1828.29</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>alpha</td><td class='num mono'>3.997e-15</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.9377</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>beta</td><td class='num mono'>6.661e-16</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.9377</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>residuals</td><td class='num mono'>1.776e-15</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.9377</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>se_beta</td><td class='num mono'>8.674e-19</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.9377</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>t_stat_beta</td><td class='num mono'>9.948e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.9377</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>r_squared</td><td class='num mono'>0.000e+00</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.9377</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>ols_regression</td><td class='mono'>numpy.linalg.lstsq</td><td class='mono'>beta</td><td class='num mono'>2.220e-16</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.9377</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>estimate_half_life</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>phi</td><td class='num mono'>1.041e-17</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>—</td><td class='num'>28.17</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>estimate_half_life</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>half_life_days</td><td class='num mono'>0.000e+00</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>—</td><td class='num'>28.17</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>alpha</td><td class='num mono'>9.948e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>1.4744</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>beta</td><td class='num mono'>1.865e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>1.4744</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>r_squared</td><td class='num mono'>1.443e-15</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>1.4744</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>spread</td><td class='num mono'>2.842e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>1.4744</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>beta</td><td class='num mono'>2.742e-14</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.7051</td><td class='num'>—</td><td class='num'>1815.16</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>alpha</td><td class='num mono'>1.326e-13</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.7051</td><td class='num'>—</td><td class='num'>1815.16</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>spread_pred</td><td class='num mono'>4.219e-15</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.7051</td><td class='num'>—</td><td class='num'>1815.16</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>innovation_var</td><td class='num mono'>5.169e-16</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.7051</td><td class='num'>—</td><td class='num'>1815.16</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>p_cov</td><td class='num mono'>2.820e-14</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.7051</td><td class='num'>—</td><td class='num'>1815.16</td></tr><tr><td class='mono'>UNIUSDT/AAVEUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>log_likelihood</td><td class='num mono'>9.095e-13</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.7051</td><td class='num'>—</td><td class='num'>1815.16</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>alpha</td><td class='num mono'>3.109e-15</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6159</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>beta</td><td class='num mono'>2.220e-16</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6159</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>residuals</td><td class='num mono'>2.665e-15</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6159</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>se_beta</td><td class='num mono'>3.469e-18</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6159</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>t_stat_beta</td><td class='num mono'>4.263e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6159</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>ols_regression</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>r_squared</td><td class='num mono'>0.000e+00</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6159</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>ols_regression</td><td class='mono'>numpy.linalg.lstsq</td><td class='mono'>beta</td><td class='num mono'>1.110e-16</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6159</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>estimate_half_life</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>phi</td><td class='num mono'>1.735e-18</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>—</td><td class='num'>76.75</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>estimate_half_life</td><td class='mono'>statsmodels.api.OLS</td><td class='mono'>half_life_days</td><td class='num mono'>0.000e+00</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>—</td><td class='num'>76.75</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>alpha</td><td class='num mono'>1.350e-13</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.4913</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>beta</td><td class='num mono'>2.154e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.4913</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>r_squared</td><td class='num mono'>5.773e-15</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.4913</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>rolling_ols(w=60)</td><td class='mono'>statsmodels.RollingOLS</td><td class='mono'>spread</td><td class='num mono'>7.105e-14</td><td class='num mono'>1e-12</td><td class='ctr'><b>PASS</b></td><td class='num'>0.4913</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>beta</td><td class='num mono'>2.998e-15</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6560</td><td class='num'>—</td><td class='num'>1796.68</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>alpha</td><td class='num mono'>1.771e-14</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6560</td><td class='num'>—</td><td class='num'>1796.68</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>spread_pred</td><td class='num mono'>1.776e-15</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6560</td><td class='num'>—</td><td class='num'>1796.68</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>innovation_var</td><td class='num mono'>1.142e-15</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6560</td><td class='num'>—</td><td class='num'>1796.68</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>p_cov</td><td class='num mono'>2.331e-15</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6560</td><td class='num'>—</td><td class='num'>1796.68</td></tr><tr><td class='mono'>LTCUSDT/BCHUSDT</td><td class='mono'>kalman_filter_hedge_ratio</td><td class='mono'>statsmodels.MLEModel</td><td class='mono'>log_likelihood</td><td class='num mono'>1.137e-12</td><td class='num mono'>1e-10</td><td class='ctr'><b>PASS</b></td><td class='num'>0.6560</td><td class='num'>—</td><td class='num'>1796.68</td></tr></tbody>
+</table>
+
+<div class="page-break"></div>
+<h1>ภาคผนวก ข: บันทึกการทดลองทั้งหมด 22 รอบ (Immutable Trial Ledger)</h1>
+<p class="small-note">บันทึกแบบ Append-Only ครบทุกการทดลองโดยไม่ลบผลที่แพ้ (N<sub>train</sub> = 21 สำหรับคำนวณ DSR + 1 One-Shot OOS Test = 22 รอบ) | หน่วย &beta;: USD of X per 1 USD of Y | ต้นทุน 8 bps/ขา + Real Funding | Annualize &radic;365</p>
+<table class="dense allow-break">
+  <thead>
+    <tr>
+      <th class="ctr">#</th>
+      <th class="ctr">Stage</th>
+      <th>Configuration</th>
+      <th class="num">Sharpe</th>
+      <th class="num">Ann Ret</th>
+      <th class="num">Max DD</th>
+      <th class="num">Min MR%</th>
+      <th class="num">Breach</th>
+      <th class="num">Trades</th>
+      <th>Params Hash</th>
+    </tr>
+  </thead>
+  <tbody><tr class='highlight'><td class='ctr'>1</td><td class='ctr'>train</td><td class='mono'>Baseline_static_ols_sym_z</td><td class='num'>0.586</td><td class='num'>+14.38%</td><td class='num'>33.53%</td><td class='num'>2.02%</td><td class='num'>12</td><td class='num'>68</td><td class='mono'>87c5e4a28166</td></tr><tr><td class='ctr'>2</td><td class='ctr'>train</td><td class='mono'>C1_rolling_ols_sym_z_nostop</td><td class='num'>0.578</td><td class='num'>+11.31%</td><td class='num'>26.16%</td><td class='num'>-10.32%</td><td class='num'>4</td><td class='num'>116</td><td class='mono'>dc8e2a9eeac6</td></tr><tr><td class='ctr'>3</td><td class='ctr'>train</td><td class='mono'>C2_rolling_ols_sym_z_stop</td><td class='num'>0.047</td><td class='num'>-0.86%</td><td class='num'>26.69%</td><td class='num'>-10.32%</td><td class='num'>1</td><td class='num'>94</td><td class='mono'>a3e5d869599e</td></tr><tr class='highlight'><td class='ctr'>4</td><td class='ctr'>train</td><td class='mono'>C3_rolling_ols_asym_q_nostop</td><td class='num'>0.694</td><td class='num'>+14.98%</td><td class='num'>22.18%</td><td class='num'>-10.32%</td><td class='num'>4</td><td class='num'>158</td><td class='mono'>eeafc4c2577c</td></tr><tr><td class='ctr'>5</td><td class='ctr'>train</td><td class='mono'>C4_rolling_ols_asym_q_stop</td><td class='num'>0.386</td><td class='num'>+5.79%</td><td class='num'>21.24%</td><td class='num'>-10.32%</td><td class='num'>1</td><td class='num'>129</td><td class='mono'>38c5fc51033e</td></tr><tr><td class='ctr'>6</td><td class='ctr'>train</td><td class='mono'>C5_kalman_sym_z_nostop</td><td class='num'>-0.223</td><td class='num'>-5.96%</td><td class='num'>23.80%</td><td class='num'>-15.35%</td><td class='num'>7</td><td class='num'>166</td><td class='mono'>47b25acb2d45</td></tr><tr><td class='ctr'>7</td><td class='ctr'>train</td><td class='mono'>C6_kalman_sym_z_stop</td><td class='num'>-0.549</td><td class='num'>-9.17%</td><td class='num'>28.42%</td><td class='num'>-15.35%</td><td class='num'>2</td><td class='num'>115</td><td class='mono'>e1081da8b2bc</td></tr><tr><td class='ctr'>8</td><td class='ctr'>train</td><td class='mono'>C7_kalman_asym_q_nostop</td><td class='num'>-0.136</td><td class='num'>-4.64%</td><td class='num'>24.20%</td><td class='num'>-15.35%</td><td class='num'>5</td><td class='num'>212</td><td class='mono'>e9ea862364e8</td></tr><tr><td class='ctr'>9</td><td class='ctr'>train</td><td class='mono'>C8_kalman_asym_q_stop</td><td class='num'>-0.495</td><td class='num'>-8.32%</td><td class='num'>27.11%</td><td class='num'>-15.35%</td><td class='num'>1</td><td class='num'>139</td><td class='mono'>610d27200c9a</td></tr><tr><td class='ctr'>10</td><td class='ctr'>train</td><td class='mono'>C9_kalman_mpc_sym_z_nostop</td><td class='num'>-0.447</td><td class='num'>-9.24%</td><td class='num'>25.53%</td><td class='num'>-15.35%</td><td class='num'>2</td><td class='num'>168</td><td class='mono'>11c2f1e6b7fb</td></tr><tr><td class='ctr'>11</td><td class='ctr'>train</td><td class='mono'>C10_kalman_mpc_sym_z_stop</td><td class='num'>-0.707</td><td class='num'>-11.33%</td><td class='num'>30.78%</td><td class='num'>-15.35%</td><td class='num'>2</td><td class='num'>115</td><td class='mono'>d6ac0500a02d</td></tr><tr><td class='ctr'>12</td><td class='ctr'>train</td><td class='mono'>C11_kalman_mpc_asym_q_nostop</td><td class='num'>-0.347</td><td class='num'>-7.92%</td><td class='num'>23.49%</td><td class='num'>-15.35%</td><td class='num'>1</td><td class='num'>217</td><td class='mono'>36ccd4971d4b</td></tr><tr><td class='ctr'>13</td><td class='ctr'>train</td><td class='mono'>C12_kalman_mpc_asym_q_stop</td><td class='num'>-0.569</td><td class='num'>-9.16%</td><td class='num'>26.94%</td><td class='num'>-15.35%</td><td class='num'>1</td><td class='num'>140</td><td class='mono'>7f0bed049cb0</td></tr><tr><td class='ctr'>14</td><td class='ctr'>train</td><td class='mono'>C5b_kalman_d1e6_sym_z_nostop</td><td class='num'>0.132</td><td class='num'>+0.36%</td><td class='num'>28.11%</td><td class='num'>-15.34%</td><td class='num'>6</td><td class='num'>113</td><td class='mono'>ca80d1ac483e</td></tr><tr><td class='ctr'>15</td><td class='ctr'>train</td><td class='mono'>C6b_kalman_d1e6_sym_z_stop</td><td class='num'>-0.342</td><td class='num'>-7.34%</td><td class='num'>25.81%</td><td class='num'>-15.34%</td><td class='num'>2</td><td class='num'>89</td><td class='mono'>04a837e61244</td></tr><tr><td class='ctr'>16</td><td class='ctr'>train</td><td class='mono'>C7b_kalman_d1e6_asym_q_nostop</td><td class='num'>-0.209</td><td class='num'>-7.75%</td><td class='num'>32.35%</td><td class='num'>-19.94%</td><td class='num'>6</td><td class='num'>149</td><td class='mono'>880bb027e2ed</td></tr><tr><td class='ctr'>17</td><td class='ctr'>train</td><td class='mono'>C8b_kalman_d1e6_asym_q_stop</td><td class='num'>-0.482</td><td class='num'>-10.53%</td><td class='num'>30.72%</td><td class='num'>-19.94%</td><td class='num'>2</td><td class='num'>119</td><td class='mono'>67fa4e79e954</td></tr><tr><td class='ctr'>18</td><td class='ctr'>train</td><td class='mono'>C9b_kalman_mpc_d1e6_sym_z_nostop</td><td class='num'>-0.497</td><td class='num'>-11.42%</td><td class='num'>32.57%</td><td class='num'>-13.00%</td><td class='num'>2</td><td class='num'>124</td><td class='mono'>1fa6a238347f</td></tr><tr><td class='ctr'>19</td><td class='ctr'>train</td><td class='mono'>C10b_kalman_mpc_d1e6_sym_z_stop</td><td class='num'>-0.522</td><td class='num'>-9.34%</td><td class='num'>28.82%</td><td class='num'>-13.00%</td><td class='num'>1</td><td class='num'>92</td><td class='mono'>7584f17c9c45</td></tr><tr><td class='ctr'>20</td><td class='ctr'>train</td><td class='mono'>C11b_kalman_mpc_d1e6_asym_q_nostop</td><td class='num'>-0.682</td><td class='num'>-14.87%</td><td class='num'>34.03%</td><td class='num'>-13.00%</td><td class='num'>1</td><td class='num'>155</td><td class='mono'>c5196390958e</td></tr><tr><td class='ctr'>21</td><td class='ctr'>train</td><td class='mono'>C12b_kalman_mpc_d1e6_asym_q_stop</td><td class='num'>-0.724</td><td class='num'>-12.84%</td><td class='num'>32.44%</td><td class='num'>-13.00%</td><td class='num'>1</td><td class='num'>118</td><td class='mono'>7bde75b84161</td></tr><tr class='highlight'><td class='ctr'>22</td><td class='ctr'>test</td><td class='mono'>C3_rolling_ols_asym_q_nostop</td><td class='num'>-0.535</td><td class='num'>-13.96%</td><td class='num'>42.19%</td><td class='num'>10.63%</td><td class='num'>16</td><td class='num'>170</td><td class='mono'>eeafc4c2577c</td></tr></tbody>
+</table>
+
+<div class="page-break"></div>
+<h1>ภาคผนวก ค: ตัวอย่างรายการ P&amp;L รายรอบเทรดช่วง Out-of-Sample (C3: Top 10 Winners &amp; Top 10 Losers)</h1>
+<p class="small-note">คัดจากรายการเทรดทั้งหมด 170 รอบใน <span class="mono">results/tables/oos_trades_c3.csv</span> (ช่วง 2024-01-01 ถึง 2026-11-30) | Entry &beta; หน่วย USD ของ X ต่อ 1 USD ของ Y</p>
+<table class="dense allow-break">
+  <thead>
+    <tr>
+      <th class="ctr">อันดับ</th>
+      <th>คู่เหรียญ (Y/X)</th>
+      <th class="ctr">ฝั่ง</th>
+      <th class="ctr">วันเข้า</th>
+      <th class="ctr">วันออก</th>
+      <th class="num">Hold</th>
+      <th class="num">Entry &beta;</th>
+      <th class="num">Price PnL</th>
+      <th class="num">Funding</th>
+      <th class="num">Fees</th>
+      <th class="num">Net PnL</th>
+      <th>Exit Reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class='ctr'>W1</td><td class='mono'>ONTUSDT/KAVAUSDT</td><td class='ctr'>Long</td><td class='ctr'>2026-03-02</td><td class='ctr'>2026-03-24</td><td class='num'>22</td><td class='num'>0.581</td><td class='num'>+$4,154.66</td><td class='num'>+$366.95</td><td class='num'>-$32.93</td><td class='num'><b>+$4,488.68</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>W2</td><td class='mono'>BELUSDT/RSRUSDT</td><td class='ctr'>Long</td><td class='ctr'>2025-10-10</td><td class='ctr'>2025-10-11</td><td class='num'>1</td><td class='num'>0.374</td><td class='num'>+$4,137.38</td><td class='num'>-$11.58</td><td class='num'>-$30.23</td><td class='num'><b>+$4,095.57</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>W3</td><td class='mono'>SNXUSDT/UNIUSDT</td><td class='ctr'>Short</td><td class='ctr'>2026-08-20</td><td class='ctr'>2026-09-10</td><td class='num'>21</td><td class='num'>0.250</td><td class='num'>+$2,797.45</td><td class='num'>+$64.38</td><td class='num'>-$29.89</td><td class='num'><b>+$2,831.94</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>W4</td><td class='mono'>ZECUSDT/XRPUSDT</td><td class='ctr'>Short</td><td class='ctr'>2024-02-22</td><td class='ctr'>2024-03-11</td><td class='num'>18</td><td class='num'>1.971</td><td class='num'>+$2,684.70</td><td class='num'>-$170.87</td><td class='num'>-$68.44</td><td class='num'><b>+$2,445.39</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>W5</td><td class='mono'>BELUSDT/RSRUSDT</td><td class='ctr'>Short</td><td class='ctr'>2025-10-13</td><td class='ctr'>2025-10-21</td><td class='num'>8</td><td class='num'>0.331</td><td class='num'>+$2,925.06</td><td class='num'>-$473.00</td><td class='num'>-$31.39</td><td class='num'><b>+$2,420.67</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>W6</td><td class='mono'>BANDUSDT/STORJUSDT</td><td class='ctr'>Long</td><td class='ctr'>2024-08-05</td><td class='ctr'>2024-08-11</td><td class='num'>6</td><td class='num'>0.954</td><td class='num'>+$2,302.61</td><td class='num'>+$18.45</td><td class='num'>-$38.14</td><td class='num'><b>+$2,282.91</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>W7</td><td class='mono'>NEARUSDT/ADAUSDT</td><td class='ctr'>Long</td><td class='ctr'>2024-02-16</td><td class='ctr'>2024-02-24</td><td class='num'>8</td><td class='num'>1.170</td><td class='num'>+$2,185.46</td><td class='num'>-$6.26</td><td class='num'>-$43.28</td><td class='num'><b>+$2,135.93</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>W8</td><td class='mono'>XTZUSDT/NEOUSDT</td><td class='ctr'>Long</td><td class='ctr'>2024-12-03</td><td class='ctr'>2024-12-09</td><td class='num'>6</td><td class='num'>1.448</td><td class='num'>+$2,044.08</td><td class='num'>+$25.31</td><td class='num'>-$20.77</td><td class='num'><b>+$2,048.62</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>W9</td><td class='mono'>SUSHIUSDT/RUNEUSDT</td><td class='ctr'>Short</td><td class='ctr'>2026-06-03</td><td class='ctr'>2026-06-05</td><td class='num'>2</td><td class='num'>0.450</td><td class='num'>+$1,950.38</td><td class='num'>-$1.78</td><td class='num'>-$27.40</td><td class='num'><b>+$1,921.20</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>W10</td><td class='mono'>1INCHUSDT/SUSHIUSDT</td><td class='ctr'>Long</td><td class='ctr'>2026-01-27</td><td class='ctr'>2026-02-01</td><td class='num'>5</td><td class='num'>1.050</td><td class='num'>+$1,889.83</td><td class='num'>+$32.43</td><td class='num'>-$29.17</td><td class='num'><b>+$1,893.09</b></td><td>mean_reversion</td></tr>
+    <tr><td class='ctr'>L1</td><td class='mono'>RLCUSDT/OCEANUSDT</td><td class='ctr'>Short</td><td class='ctr'>2024-01-19</td><td class='ctr'>2024-02-24</td><td class='num'>36</td><td class='num'>0.250</td><td class='num'>-$12,347.97</td><td class='num'>+$86.36</td><td class='num'>-$61.09</td><td class='num'><b>-$12,322.70</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>L2</td><td class='mono'>ONTUSDT/KAVAUSDT</td><td class='ctr'>Short</td><td class='ctr'>2026-03-25</td><td class='ctr'>2026-03-31</td><td class='num'>6</td><td class='num'>0.250</td><td class='num'>-$6,693.10</td><td class='num'>-$2,623.82</td><td class='num'>-$44.25</td><td class='num'><b>-$9,361.16</b></td><td>quarter_end</td></tr><tr><td class='ctr'>L3</td><td class='mono'>NEARUSDT/ADAUSDT</td><td class='ctr'>Short</td><td class='ctr'>2024-03-06</td><td class='ctr'>2024-03-31</td><td class='num'>25</td><td class='num'>1.436</td><td class='num'>-$5,835.94</td><td class='num'>+$33.54</td><td class='num'>-$55.92</td><td class='num'><b>-$5,858.32</b></td><td>quarter_end</td></tr><tr><td class='ctr'>L4</td><td class='mono'>OMGUSDT/MATICUSDT</td><td class='ctr'>Short</td><td class='ctr'>2024-02-28</td><td class='ctr'>2024-03-31</td><td class='num'>32</td><td class='num'>1.398</td><td class='num'>-$5,617.08</td><td class='num'>+$339.32</td><td class='num'>-$70.01</td><td class='num'><b>-$5,347.77</b></td><td>quarter_end</td></tr><tr><td class='ctr'>L5</td><td class='mono'>FTMUSDT/SOLUSDT</td><td class='ctr'>Long</td><td class='ctr'>2024-07-05</td><td class='ctr'>2024-08-13</td><td class='num'>39</td><td class='num'>0.250</td><td class='num'>-$5,225.76</td><td class='num'>+$8.16</td><td class='num'>-$37.38</td><td class='num'><b>-$5,254.97</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>L6</td><td class='mono'>NEOUSDT/ATOMUSDT</td><td class='ctr'>Short</td><td class='ctr'>2024-04-05</td><td class='ctr'>2024-04-24</td><td class='num'>19</td><td class='num'>0.250</td><td class='num'>-$4,761.63</td><td class='num'>-$187.07</td><td class='num'>-$33.64</td><td class='num'><b>-$4,982.33</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>L7</td><td class='mono'>STORJUSDT/TRBUSDT</td><td class='ctr'>Long</td><td class='ctr'>2025-05-06</td><td class='ctr'>2025-06-10</td><td class='num'>35</td><td class='num'>0.250</td><td class='num'>-$4,876.97</td><td class='num'>-$46.80</td><td class='num'>-$38.86</td><td class='num'><b>-$4,962.63</b></td><td>mean_reversion</td></tr><tr><td class='ctr'>L8</td><td class='mono'>FTMUSDT/SOLUSDT</td><td class='ctr'>Short</td><td class='ctr'>2024-08-21</td><td class='ctr'>2024-09-30</td><td class='num'>40</td><td class='num'>0.250</td><td class='num'>-$4,843.77</td><td class='num'>+$43.02</td><td class='num'>-$31.06</td><td class='num'><b>-$4,831.80</b></td><td>quarter_end</td></tr><tr><td class='ctr'>L9</td><td class='mono'>ALPHAUSDT/FLMUSDT</td><td class='ctr'>Long</td><td class='ctr'>2025-06-17</td><td class='ctr'>2025-06-30</td><td class='num'>13</td><td class='num'>0.615</td><td class='num'>-$4,467.03</td><td class='num'>+$97.99</td><td class='num'>-$25.58</td><td class='num'><b>-$4,394.63</b></td><td>quarter_end</td></tr><tr><td class='ctr'>L10</td><td class='mono'>GRTUSDT/LINKUSDT</td><td class='ctr'>Long</td><td class='ctr'>2025-07-08</td><td class='ctr'>2025-08-22</td><td class='num'>45</td><td class='num'>0.253</td><td class='num'>-$4,288.46</td><td class='num'>+$2.00</td><td class='num'>-$33.57</td><td class='num'><b>-$4,320.02</b></td><td>mean_reversion</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
