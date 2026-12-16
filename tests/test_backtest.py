@@ -459,6 +459,118 @@ class TestTrainBaselineDiagnostics:
         assert (tmp_path / "baseline_train_diagnostics.md").exists()
 
 
+class TestPhase3BFactorialConfigurations:
+    def _make_synthetic_panel(self, n_days: int = 300, seed: int = 2023):
+        rng = np.random.default_rng(seed)
+        dates = pd.date_range("2021-01-01", periods=n_days, freq="D", tz="UTC")
+        lx = np.cumsum(rng.normal(0.0, 0.03, size=n_days)) + 4.5
+        # Mild beta drift from 0.9 to 1.25 + realistic mean-reverting OU spread with >2-sigma excursions
+        beta_path = np.linspace(0.9, 1.25, n_days)
+        spread = np.zeros(n_days, dtype=float)
+        for t in range(1, n_days):
+            spread[t] = 0.80 * spread[t - 1] + rng.normal(0.0, 0.04)
+        # Inject clean deterministic +/-2.8-sigma mean-reverting excursions during trading window
+        spread[190] -= 0.22
+        spread[230] += 0.22
+        ly = 0.2 + beta_path * lx + spread
+        close_df = pd.DataFrame({"ETHUSDT": np.exp(ly), "BTCUSDT": np.exp(lx)}, index=dates)
+        funding_df = pd.DataFrame(
+            {"ETHUSDT": np.full(n_days, 0.0002), "BTCUSDT": np.full(n_days, 0.0001)},
+            index=dates,
+        )
+        sched = _make_single_pair_schedule(
+            trade_start=dates[180].strftime("%Y-%m-%d"),
+            alpha=0.2,
+            beta=1.0,
+            spread_mean=0.0,
+            spread_std=0.05,
+        )
+        return close_df, funding_df, sched, dates
+
+    @pytest.mark.parametrize("hedge_method", ["rolling_ols", "kalman_filter", "kalman_filter_mpc"])
+    @pytest.mark.parametrize("threshold_method", ["sym_z", "asym_quantile"])
+    def test_all_model_and_threshold_modes_conserve_equity(
+        self, hedge_method: str, threshold_method: str
+    ) -> None:
+        close_df, funding_df, sched, _ = self._make_synthetic_panel()
+        cfg = bt.BacktestConfig(
+            config_name=f"test_{hedge_method}_{threshold_method}",
+            hedge_method=hedge_method,
+            threshold_method=threshold_method,
+            use_stop_loss=False,
+            initial_capital_usd=100_000.0,
+            top_k_sleeves=1,
+        )
+        res = bt.run_portfolio_backtest(close_df, funding_df, sched, config=cfg)
+        _assert_equity_conservation(res, tol=1e-8)
+        assert res.metrics["total_trades"] >= 1
+        assert "n_stop_loss_exits" in res.metrics
+        assert "n_regime_break_exits" in res.metrics
+        assert "n_mpc_unwinds" in res.metrics
+
+    def test_stop_loss_regime_break_and_leung_li_suspension(self) -> None:
+        rng = np.random.default_rng(3030)
+        n_days = 260
+        dates = pd.date_range("2021-01-01", periods=n_days, freq="D", tz="UTC")
+        lx = np.cumsum(rng.normal(0.0, 0.03, size=n_days)) + 4.5
+        spread = np.zeros(n_days, dtype=float)
+        for t in range(1, n_days):
+            spread[t] = 0.70 * spread[t - 1] + rng.normal(0.0, 0.035)
+        # Controlled entry dip at day 190 (~ -2.5 sigma: inside [2.0, 3.5) -> opens cleanly)
+        # followed by sharp divergence at day 191 (~ -6 sigma -> triggers stop_loss while open!)
+        spread[190] = -0.025
+        spread[191] = -0.35
+        # Continued widening keeps |z| > recovery_z (1.0) -> remains suspended
+        for idx_k, pos in enumerate(range(192, 197), start=1):
+            spread[pos] = -0.35 - 0.12 * idx_k
+        ly = 0.2 + 1.0 * lx + spread
+
+        close_df = pd.DataFrame({"ETHUSDT": np.exp(ly), "BTCUSDT": np.exp(lx)}, index=dates)
+        funding_df = pd.DataFrame({"ETHUSDT": np.zeros(n_days), "BTCUSDT": np.zeros(n_days)}, index=dates)
+        sched = _make_single_pair_schedule(
+            trade_start=dates[180].strftime("%Y-%m-%d"),
+            alpha=0.2, beta=1.0, spread_mean=0.0, spread_std=0.05,
+        )
+
+        cfg = bt.BacktestConfig(
+            config_name="test_kalman_stop",
+            hedge_method="kalman_filter",
+            threshold_method="sym_z",
+            use_stop_loss=True,
+            initial_capital_usd=100_000.0,
+            top_k_sleeves=1,
+        )
+        res = bt.run_portfolio_backtest(close_df, funding_df, sched, config=cfg)
+        _assert_equity_conservation(res, tol=1e-8)
+        assert (res.metrics["n_stop_loss_exits"] + res.metrics["n_regime_break_exits"]) >= 1
+        # Verify suspended while spread remains at -0.25 (days 192..197 stay flat)
+        assert (res.daily_df.loc[dates[192] : dates[197], "n_open_pairs"] == 0).all()
+
+    def test_causal_mutation_invariant_for_c12_kalman_mpc_asym_q_stop(self) -> None:
+        close_df, funding_df, sched, dates = self._make_synthetic_panel(n_days=280, seed=4040)
+        cfg = bt.BacktestConfig(
+            config_name="C12_kalman_mpc_asym_q_stop",
+            hedge_method="kalman_filter_mpc",
+            threshold_method="asym_quantile",
+            use_stop_loss=True,
+            initial_capital_usd=100_000.0,
+            top_k_sleeves=1,
+        )
+        t_cut = dates[240]
+        res_orig = bt.run_portfolio_backtest(close_df, funding_df, sched, config=cfg)
+        _assert_equity_conservation(res_orig, tol=1e-8)
+
+        close_mut = close_df.copy()
+        fund_mut = funding_df.copy()
+        close_mut.loc[close_mut.index > t_cut] = 50_000.0
+        fund_mut.loc[fund_mut.index > t_cut] = -0.05
+        res_mut = bt.run_portfolio_backtest(close_mut, fund_mut, sched, config=cfg)
+
+        pd.testing.assert_frame_equal(
+            res_orig.daily_df.loc[:t_cut], res_mut.daily_df.loc[:t_cut], rtol=0, atol=0
+        )
+
+
 if __name__ == "__main__":
     export_train_baseline_diagnostics()
     print("Exported results/tables/baseline_train_diagnostics.{json,md}")
