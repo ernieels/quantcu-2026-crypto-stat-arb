@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "regression_space": "log_price",
+  "hedge_ratio_unit": "USD of X per 1 USD of Y",
+  "annualization_days": 365,
+  "generated_at_utc": "2026-12-16T17:13:06Z",
+  "figures": [
+    {
+      "figure_id": "fig1_equity_and_drawdown",
+      "title": "Portfolio Equity & Drawdown: Train vs One-Shot OOS Test",
+      "path": "results/figures/fig1_equity_and_drawdown.png",
+      "width_px": 3480,
+      "height_px": 2160,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "mode": "RGBA",
+      "file_size_bytes": 905869,
+      "regression_space": "log_price",
+      "hedge_ratio_unit": "USD of X per 1 USD of Y",
+      "annualization_days": 365,
+      "raw_data": [
+        "results/tables/train_equity_curves_all21.parquet",
+        "results/tables/oos_daily_c3.parquet",
+        "results/tables/oos_daily_c3_kill_stopped.parquet",
+        "results/tables/oos_daily_baseline.parquet",
+        "results/tables/oos_metrics_C3_rolling_ols_asym_q_nostop.json"
+      ],
+      "transformations": [
+        "Synchronized y-axes across Train and OOS panels (separate resets at $100,000; never stitched)",
+        "Underwater drawdown computed anchored at initial $100,000 capital"
+      ],
+      "missing_data": "none (complete daily UTC equity series)",
+      "generated_at_utc": "2026-12-16T17:12:59Z"
+    },
+    {
+      "figure_id": "fig2_daily_margin_trajectory",
+      "title": "Theme B Daily Maintenance Margin Trajectory (Train & OOS)",
+      "path": "results/figures/fig2_daily_margin_trajectory.png",
+      "width_px": 3450,
+      "height_px": 2160,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "mode": "RGBA",
+      "file_size_bytes": 897710,
+      "regression_space": "log_price",
+      "hedge_ratio_unit": "USD of X per 1 USD of Y",
+      "annualization_days": 365,
+      "raw_data": [
+        "data/processed/train_close.parquet",
+        "data/processed/train_funding.parquet",
+        "results/tables/train_pair_schedule.csv",
+        "results/tables/train_all_configs.csv",
+        "results/tables/oos_daily_c3.parquet",
+        "results/tables/oos_daily_baseline.parquet"
+      ],
+      "transformations": [
+        "Converted min_pair_margin_ratio to percentage (*100)",
+        "Verified Train backtest exact Sharpe and Max DD parity (<1e-9) vs train_all_configs.csv"
+      ],
+      "missing_data": "Flat-portfolio days with no open pairs retained as NaN gaps without interpolation",
+      "generated_at_utc": "2026-12-16T17:13:03Z"
+    },
+    {
+      "figure_id": "fig3_spread_signals_and_hedge_ratio",
+      "title": "OOS C3 Pair Spread Signals & Dynamic Hedge Ratio Comparison",
+      "path": "results/figures/fig3_spread_signals_and_hedge_ratio.png",
+      "width_px": 3540,
+      "height_px": 2160,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "mode": "RGBA",
+      "file_size_bytes": 740160,
+      "regression_space": "log_price",
+      "hedge_ratio_unit": "USD of X per 1 USD of Y",
+      "annualization_days": 365,
+      "raw_data": [
+        "data/processed/train_close.parquet",
+        "data/processed/test_close.parquet",
+        "results/tables/oos_pair_schedule.csv",
+        "results/tables/oos_trades_c3.csv"
+      ],
+      "transformations": [
+        "Strictly causal 60d rolling_ols, 60d empirical quantiles (Q2.5/Q50/Q97.5), and 1D Kalman (d=1e-6, obs_var=1e-3) on log_price",
+        "Trade entries/exits overlaid directly from oos_trades_c3.csv"
+      ],
+      "missing_data": "NaN retained without forward-fill",
+      "generated_at_utc": "2026-12-16T17:13:04Z"
+    },
+    {
+      "figure_id": "fig4_train_ablation_and_dsr",
+      "title": "Train 21-Trial Ablation Matrix & Deflated Sharpe Ratio",
+      "path": "results/figures/fig4_train_ablation_and_dsr.png",
+      "width_px": 3720,
+      "height_px": 2100,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "mode": "RGBA",
+      "file_size_bytes": 498673,
+      "regression_space": "log_price",
+      "hedge_ratio_unit": "USD of X per 1 USD of Y",
+      "annualization_days": 365,
+      "raw_data": [
+        "results/tables/train_all_configs.csv",
+        "results/tables/train_kalman_d1e6_ablation.csv",
+        "results/tables/train_validation_dsr.csv"
+      ],
+      "transformations": [
+        "Paired d=1e-4 (C5-C12) vs timescale-matched d=1e-6 (C5b-C12b) Train Sharpe ratios",
+        "Overlaid Bailey & Lopez de Prado (2014) N=21 null threshold SR* = 0.862"
+      ],
+      "missing_data": "none (all 21 logged Train trials complete)",
+      "generated_at_utc": "2026-12-16T17:13:05Z"
+    },
+    {
+      "figure_id": "fig5_cost_and_funding_sensitivity",
+      "title": "Execution Cost Sensitivity & Funding Stress (Train vs OOS)",
+      "path": "results/figures/fig5_cost_and_funding_sensitivity.png",
+      "width_px": 3600,
+      "height_px": 1860,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "mode": "RGBA",
+      "file_size_bytes": 450748,
+      "regression_space": "log_price",
+      "hedge_ratio_unit": "USD of X per 1 USD of Y",
+      "annualization_days": 365,
+      "raw_data": [
+        "results/tables/train_validation_cost_sweep.csv",
+        "results/tables/train_validation_breakeven.csv",
+        "results/tables/train_validation_funding_stress.csv",
+        "results/tables/oos_cost_sweep.csv",
+        "results/tables/oos_funding_stress.csv"
+      ],
+      "transformations": [
+        "Linear interpolation for Train Same-Cost Break-Even (19.33 bps/leg)",
+        "Grouped Sharpe comparison across 0x/1x/2x real Binance USD-M funding multipliers"
+      ],
+      "missing_data": "none",
+      "generated_at_utc": "2026-12-16T17:13:06Z"
+    },
+    {
+      "figure_id": "fig6_oos_cointegration_and_halflife",
+      "title": "OOS Cointegration Re-Test & Half-Life Expansion Audit",
+      "path": "results/figures/fig6_oos_cointegration_and_halflife.png",
+      "width_px": 3660,
+      "height_px": 1860,
+      "dpi": [
+        300.0,
+        300.0
+      ],
+      "mode": "RGBA",
+      "file_size_bytes": 397701,
+      "regression_space": "log_price",
+      "hedge_ratio_unit": "USD of X per 1 USD of Y",
+      "annualization_days": 365,
+      "raw_data": [
+        "results/tables/oos_cointegration_and_halflife.csv",
+        "results/tables/oos_metrics_C3_rolling_ols_asym_q_nostop.json"
+      ],
+      "transformations": [
+        "Aggregated quarterly EG (p<=0.05) and Gregory-Hansen Model C/S (ADF*<=-4.95) pass counts",
+        "Compared Mean (bars) and Median (diamond markers) across formation HL, OOS HL, and realized trade holds"
+      ],
+      "missing_data": "1/56 non-mean-reverting OOS pair excluded from realized OOS half-life mean/median (n=55 shown explicitly)",
+      "generated_at_utc": "2026-12-16T17:13:06Z"
+    }
+  ]
+}
