@@ -1,7 +1,7 @@
 # Experiment Trial Ledger Summary
 
-- **Total trials (all stages):** 21
-- **Stage counts:** screening=0, train=21, test=0, validation=0
+- **Total trials (all stages):** 22
+- **Stage counts:** screening=0, train=21, test=1, validation=0
 - **Unique configs (all / train):** 21 / 21
 - **N_trials_dsr (train strategy trials for DSR):** 21
 
@@ -28,3 +28,4 @@
 | 19 | train | C10b_kalman_mpc_d1e6_sym_z_stop | -0.5219 | -0.09336 | 0.2882 | -13 | 1 | 8 | `src/run_train_experiments.py@f070207-dirty` | `7584f17c9c45` |
 | 20 | train | C11b_kalman_mpc_d1e6_asym_q_nostop | -0.6819 | -0.1487 | 0.3403 | -13 | 1 | 8 | `src/run_train_experiments.py@f070207-dirty` | `c5196390958e` |
 | 21 | train | C12b_kalman_mpc_d1e6_asym_q_stop | -0.7237 | -0.1284 | 0.3244 | -13 | 1 | 8 | `src/run_train_experiments.py@f070207-dirty` | `7bde75b84161` |
+| 22 | test | C3_rolling_ols_asym_q_nostop | -0.535 | -0.1396 | 0.4219 | 10.63 | 16 | 8 | `src/run_oos_test.py@5ba2bdf-dirty` | `eeafc4c2577c` |
