@@ -570,6 +570,48 @@ class TestPhase3BFactorialConfigurations:
             res_orig.daily_df.loc[:t_cut], res_mut.daily_df.loc[:t_cut], rtol=0, atol=0
         )
 
+    def test_build_kalman_d1e6_configs_orthogonality_and_uniqueness(self) -> None:
+        from src.run_train_experiments import (
+            build_kalman_d1e6_configs,
+            build_locked_train_configs,
+        )
+
+        prior_configs = build_locked_train_configs()
+        d1e6_configs = build_kalman_d1e6_configs()
+
+        expected_names = [
+            "C5b_kalman_d1e6_sym_z_nostop",
+            "C6b_kalman_d1e6_sym_z_stop",
+            "C7b_kalman_d1e6_asym_q_nostop",
+            "C8b_kalman_d1e6_asym_q_stop",
+            "C9b_kalman_mpc_d1e6_sym_z_nostop",
+            "C10b_kalman_mpc_d1e6_sym_z_stop",
+            "C11b_kalman_mpc_d1e6_asym_q_nostop",
+            "C12b_kalman_mpc_d1e6_asym_q_stop",
+        ]
+        assert len(d1e6_configs) == 8
+        assert [c.config_name for c in d1e6_configs] == expected_names
+
+        prior_names = {c.config_name for c in prior_configs}
+        new_names = {c.config_name for c in d1e6_configs}
+        assert len(new_names) == 8
+        assert prior_names.isdisjoint(new_names)
+
+        # Verify exact kalman_delta=1e-6, kalman_obs_var=1e-3, and orthogonal 2x2x2 factor grid
+        factor_grid = set()
+        for c in d1e6_configs:
+            assert c.kalman_delta == pytest.approx(1e-6, abs=0.0)
+            assert c.kalman_obs_var == pytest.approx(1e-3, abs=0.0)
+            factor_grid.add((c.hedge_method, c.threshold_method, c.use_stop_loss))
+
+        expected_grid = {
+            (hm, tm, sl)
+            for hm in ("kalman_filter", "kalman_filter_mpc")
+            for tm in ("sym_z", "asym_quantile")
+            for sl in (False, True)
+        }
+        assert factor_grid == expected_grid
+
 
 if __name__ == "__main__":
     export_train_baseline_diagnostics()

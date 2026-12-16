@@ -1,9 +1,9 @@
 # Experiment Trial Ledger Summary
 
-- **Total trials (all stages):** 13
-- **Stage counts:** screening=0, train=13, test=0, validation=0
-- **Unique configs (all / train):** 13 / 13
-- **N_trials_dsr (train strategy trials for DSR):** 13
+- **Total trials (all stages):** 21
+- **Stage counts:** screening=0, train=21, test=0, validation=0
+- **Unique configs (all / train):** 21 / 21
+- **N_trials_dsr (train strategy trials for DSR):** 21
 
 | trial_no | stage | config | sharpe | ann_return | max_dd | min_margin_pct | margin_breaches | costs_bps | code_ref | params_hash |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---|---|
@@ -20,3 +20,11 @@
 | 11 | train | C10_kalman_mpc_sym_z_stop | -0.7068 | -0.1133 | 0.3078 | -15.35 | 2 | 8 | `src/run_train_experiments.py@0de5f39-dirty` | `d6ac0500a02d` |
 | 12 | train | C11_kalman_mpc_asym_q_nostop | -0.3466 | -0.07923 | 0.2349 | -15.35 | 1 | 8 | `src/run_train_experiments.py@0de5f39-dirty` | `36ccd4971d4b` |
 | 13 | train | C12_kalman_mpc_asym_q_stop | -0.5686 | -0.09157 | 0.2694 | -15.35 | 1 | 8 | `src/run_train_experiments.py@0de5f39-dirty` | `7f0bed049cb0` |
+| 14 | train | C5b_kalman_d1e6_sym_z_nostop | 0.1319 | 0.003552 | 0.2811 | -15.34 | 6 | 8 | `src/run_train_experiments.py@f070207-dirty` | `ca80d1ac483e` |
+| 15 | train | C6b_kalman_d1e6_sym_z_stop | -0.3424 | -0.07341 | 0.2581 | -15.34 | 2 | 8 | `src/run_train_experiments.py@f070207-dirty` | `04a837e61244` |
+| 16 | train | C7b_kalman_d1e6_asym_q_nostop | -0.2088 | -0.07745 | 0.3235 | -19.94 | 6 | 8 | `src/run_train_experiments.py@f070207-dirty` | `880bb027e2ed` |
+| 17 | train | C8b_kalman_d1e6_asym_q_stop | -0.4819 | -0.1053 | 0.3072 | -19.94 | 2 | 8 | `src/run_train_experiments.py@f070207-dirty` | `67fa4e79e954` |
+| 18 | train | C9b_kalman_mpc_d1e6_sym_z_nostop | -0.4972 | -0.1142 | 0.3257 | -13 | 2 | 8 | `src/run_train_experiments.py@f070207-dirty` | `1fa6a238347f` |
+| 19 | train | C10b_kalman_mpc_d1e6_sym_z_stop | -0.5219 | -0.09336 | 0.2882 | -13 | 1 | 8 | `src/run_train_experiments.py@f070207-dirty` | `7584f17c9c45` |
+| 20 | train | C11b_kalman_mpc_d1e6_asym_q_nostop | -0.6819 | -0.1487 | 0.3403 | -13 | 1 | 8 | `src/run_train_experiments.py@f070207-dirty` | `c5196390958e` |
+| 21 | train | C12b_kalman_mpc_d1e6_asym_q_stop | -0.7237 | -0.1284 | 0.3244 | -13 | 1 | 8 | `src/run_train_experiments.py@f070207-dirty` | `7bde75b84161` |
