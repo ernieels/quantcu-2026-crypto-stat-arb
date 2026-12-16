@@ -17,6 +17,16 @@
 
 ---
 
+## 1.5 คำถามวิจัยและ Economic Thesis (Phase 0 Locked)
+
+- **คำถามวิจัย:** ภายใต้เงื่อนไขการวางหลักประกัน 50% ต่อฝั่งและรักษาระดับ Maintenance Margin รายวันไม่ต่ำกว่า 20% (เติมหลักประกันได้เฉพาะวันทำการแรกของเดือน) กลยุทธ์ Pairs Trading บน Binance USD-M Perpetual Futures ที่ใช้ Time-Varying Hedge Ratio (`Rolling OLS`, `1D Kalman Filter` หรือ `1D Kalman Filter + MPC`) ร่วมกับเงื่อนไขการเข้า-ออกแบบ `Asymmetric Rolling Empirical Quantiles` และกฎ `Stop-loss / Regime-Break` สามารถสร้าง Sharpe Ratio หลังหักค่าธรรมเนียมทั้งสองขาและ Funding Rate จริงในช่วง Out-of-Sample (`2024-01-01` ถึง `2026-11-30`) ได้สูงกว่า **Baseline** (`Static Hedge Ratio` จากช่วง Train + `Symmetric Z-score ±2.0 / 0.0`) หรือไม่?
+- **Economic Thesis (3 ข้อบังคับ):**
+  1. **ใครอยู่อีกฝั่งของการเทรด:** นักเก็งกำไรทิศทางที่ใช้ Leverage บน Perpetual Futures (Directional Retail / Momentum Chasers) ที่ไล่ราคาตามกระแสระยะสั้น รวมถึงผู้ถูกบังคับปิดสถานะ (Forced Liquidations) และ Market Makers ที่ต้องระบาย Inventory เมื่อเหรียญใดเหรียญหนึ่งในกลุ่มเดียวกันเกิดแรงกระชากชั่วคราว
+  2. **ทำไมเขายอมเสียเงินส่วนนี้ให้เรา:** ฝ่ายไล่กระแสและฝ่ายที่ถูกบังคับปิดสถานะต้องการสภาพคล่องทันที (Immediacy) โดยไม่สนมูลค่าสัมพัทธ์ จึงยอมจ่าย *Liquidity/Immediacy Premium* ให้กับฝ่าย Market-Neutral ที่ถือสถานะสวนทางรอราคา Mean Reversion และในภาวะที่เหรียญฝั่งแพงมี Long Leverage สะสมจน Funding Rate เป็นบวกสูง ฝั่ง Short ของเราอาจได้รับส่วนต่าง Funding Rate ช่วยชดเชยความเสี่ยงระหว่างรอ Spread ปิด
+  3. **เหตุการณ์แบบไหนทำให้ Thesis ใช้ไม่ได้:** (ก) **Structural Regime Break** เช่น การอนุมัติ Spot ETF เฉพาะเหรียญ, Protocol Hack/Depeg, หรือการเปลี่ยนแปลง Tokenomics ถาวรจน Spread ถ่างออกไม่กลับ, (ข) **Fat-Tail Liquidity Shock** (เช่น เม.ย. 2025) ที่ทำให้ Margin รายวันหลุด 20% ระหว่างเดือนจนถูกบังคับลด/ปิดสถานะก่อน Spread กลับมา, และ (ค) **Persistent Negative Funding Carry** เมื่อ Spread ปรับตัวช้ากว่า Half-life เดิมจนต้นทุน Funding กัดกินกำไรทั้งหมด
+
+---
+
 ## 2. ตลาด สินทรัพย์ และกรอบกลยุทธ์
 
 - **ตลาด:** Binance USD-M Perpetual Futures
@@ -26,6 +36,14 @@
 - **ต้นทุนการซื้อขาย:**
   - คิดค่าธรรมเนียม (Trading Fee / Slippage) ครบทั้ง 2 ขา (ฝั่ง Long และฝั่ง Short)
   - คิด **Funding Rate จริง** จากข้อมูลประวัติของ Binance USD-M Perpetual Futures
+- **Universe เชิงจุดเวลา (Point-in-Time All-Sector Universe — ป้องกัน Look-ahead & Survivorship Bias):**
+  - ครอบคลุมสัญญา USD-M Perpetual Futures ใน Binance **ทุกกลุ่มเศรษฐกิจ** (เช่น Layer-1, Payment/PoW, DeFi, Infrastructure/Oracle) ที่มี `onboardDate <= 2021-01-01` **รวมถึงสัญญาที่ถูก Delist หรือ Rebrand ในภายหลัง** (ห้ามคัดเฉพาะเหรียญที่ยัง Active ณ ปี 2026)
+  - **จับคู่เฉพาะภายในกลุ่มเศรษฐกิจเดียวกัน (Sector-Matched Pairs Only)** เพื่อคงเหตุผลทางเศรษฐกิจและควบคุม Multiple Testing
+  - **กฎจัดการ Delisting / Rebranding:** เหรียญที่ถูก Delist ระหว่างช่วง Train (2021–2023) ให้ปิดสถานะขาดทุนจริง ณ วันสุดท้ายที่มีราคาซื้อขายและหลุดการคัดเลือกก่อนสิ้นสุดช่วง Train (`2023-12-31`); เหรียญที่ผ่านช่วง Train แล้วถูก Delist/Rebrand กลางช่วง Test (2024–2026) **ห้ามย้อนลบคู่นั้นออก** ให้บังคับปิดสถานะ (Forced Settlement) ณ ราคาปิดวันสุดท้ายก่อนถูกถอดและรายงานผลตามจริง
+- **รูปแบบ Regression และหน่วยของ Hedge Ratio ($\beta$) (Phase 0 Locked):**
+  - ใช้ **Log-Price Regression**: $\ln P_{Y,t} = \alpha_t + \beta_t \ln P_{X,t} + \varepsilon_t$
+  - **หน่วยของ $\beta_t$:** **USD ของเหรียญ $X$ ต่อ 1 USD ของเหรียญ $Y$** (ระบุกำกับในทุกตารางและกราฟ)
+  - การคำนวณเงินวางและ P&L จริง: เมื่อเปิดสถานะด้วยงบวางเงิน $C_0$ กำหนดมูลค่าเริ่มต้น $N_Y = \frac{2 C_0}{1 + |\beta_t|}$ และ $N_X = |\beta_t| N_Y$ (เพื่อให้เงินวางตั้งต้น $0.5(N_Y + N_X) = C_0$ พอดี) จากนั้นแปลงเป็นจำนวนเหรียญจริง $q_Y = N_Y / P_{Y,0}$, $q_X = N_X / P_{X,0}$ เพื่อคำนวณ Mark-to-Market P&L, Funding Rate และ Maintenance Margin 20% รายวันจากราคาปิดจริง $P_{Y,t}, P_{X,t}$
 
 ---
 
@@ -67,24 +85,40 @@
 
 ---
 
-## 6. การออกแบบการทดลอง: 4 Configurations เทียบ Baseline
+## 6. การออกแบบการทดลอง: 12 Configurations (3×2×2) เทียบ Baseline (Phase 0 Locked)
 
-### Baseline
-- **Static Hedge Ratio** ที่ประมาณค่าคงที่จากช่วง Train
-- กฎการเทรด **Z-score**: เข้าสถานะที่ $\pm 2.0$, ปิดสถานะ (ออก) ที่ $0.0$
+### Baseline (ตามเกณฑ์ธีม B)
+- **Static Hedge Ratio** ($\beta_{\text{train}}$) ที่ประมาณค่าคงที่จาก Log-Price ช่วง Train
+- กฎการเทรด **Symmetric Z-score**: เข้าสถานะที่ $\pm 2.0$, ปิดสถานะ (ออก) ที่ $0.0$
 
-### 4 Configurations (2 มิติ × 2 ค่า)
-- **มิติที่ 1 (วิธีประมาณ Hedge Ratio):** `Rolling OLS` vs. `1D Kalman Filter`
-- **มิติที่ 2 (การบริหารความเสี่ยงระดับสถานะ):** `ไม่มี Stop-loss` vs. `มี Stop-loss / Regime-Break Rule`
+### 12 Configurations (3 มิติ: 3 × 2 × 2)
+- **มิติที่ 1 — วิธีประมาณ Hedge Ratio & Execution Control (3 ค่า):**
+  1. `Rolling OLS` (เขียนเองจากสูตร OLS + AR(1) Half-Life)
+  2. `1D Kalman Filter` (เขียนเองจากสูตร State-Space Predict/Update)
+  3. `1D Kalman Filter + MPC` (Receding-Horizon Convex Control ตาม Boyd et al. 2017: ลด Tracking Error ปรับความเสี่ยง + L1 Trading Cost 2 ขา + Expected Funding Carry ภายใต้ Position Limits และกันชน Maintenance Margin $\ge 25\%$ เพื่อลดโอกาสหลุด 20% ระหว่างเดือน; ฟิกซ์พารามิเตอร์จากทฤษฎีและค่าธรรมเนียมจริง ห้าม Grid Search เกินความจำเป็น)
+- **มิติที่ 2 — เกณฑ์เข้า-ออก Spread (2 ค่า):**
+  1. `Symmetric Z-score`: เข้าที่ $\pm 2.0\sigma$, ออกที่ $0.0$
+  2. `Asymmetric Rolling Empirical Quantiles` (Non-parametric): เข้า Long เมื่อ Spread $< Q_{2.5\%}$, เข้า Short เมื่อ Spread $> Q_{97.5\%}$, ออกที่ Median $Q_{50\%}$ เพื่อรองรับความเบ้ (Skewness) และ Fat Tails โดยคง Tail Probability เทียบเท่า $\pm 1.96\sigma$
+- **มิติที่ 3 — การบริหารความเสี่ยงระดับสถานะ (2 ค่า):**
+  1. `ไม่มี Stop-loss`
+  2. `มี Stop-loss / Regime-Break Rule`
 
-| Config | Hedge Ratio Method | Stop-loss / Regime-Break Rule |
-| :---: | :--- | :--- |
-| **C1** | Rolling OLS | ไม่มี |
-| **C2** | Rolling OLS | มี |
-| **C3** | 1D Kalman Filter | ไม่มี |
-| **C4** | 1D Kalman Filter | มี |
+| Config | Model / Execution Method | Threshold Rule | Stop-loss / Regime-Break |
+| :---: | :--- | :--- | :--- |
+| **C1** | Rolling OLS | Symmetric Z-score ($\pm 2.0 / 0.0$) | ไม่มี |
+| **C2** | Rolling OLS | Symmetric Z-score ($\pm 2.0 / 0.0$) | มี |
+| **C3** | Rolling OLS | Asymmetric Quantile ($Q_{2.5\%}/Q_{97.5\%} \to Q_{50\%}$) | ไม่มี |
+| **C4** | Rolling OLS | Asymmetric Quantile ($Q_{2.5\%}/Q_{97.5\%} \to Q_{50\%}$) | มี |
+| **C5** | 1D Kalman Filter | Symmetric Z-score ($\pm 2.0 / 0.0$) | ไม่มี |
+| **C6** | 1D Kalman Filter | Symmetric Z-score ($\pm 2.0 / 0.0$) | มี |
+| **C7** | 1D Kalman Filter | Asymmetric Quantile ($Q_{2.5\%}/Q_{97.5\%} \to Q_{50\%}$) | ไม่มี |
+| **C8** | 1D Kalman Filter | Asymmetric Quantile ($Q_{2.5\%}/Q_{97.5\%} \to Q_{50\%}$) | มี |
+| **C9** | 1D Kalman Filter + MPC | Symmetric Z-score ($\pm 2.0 / 0.0$) | ไม่มี |
+| **C10** | 1D Kalman Filter + MPC | Symmetric Z-score ($\pm 2.0 / 0.0$) | มี |
+| **C11** | 1D Kalman Filter + MPC | Asymmetric Quantile ($Q_{2.5\%}/Q_{97.5\%} \to Q_{50\%}$) | ไม่มี |
+| **C12** | 1D Kalman Filter + MPC | Asymmetric Quantile ($Q_{2.5\%}/Q_{97.5\%} \to Q_{50\%}$) | มี |
 
-- **เกณฑ์การเลือก:** วัดผลทุกแบบหลังหักต้นทุนในช่วง Train เปรียบเทียบกับ Baseline แล้วเลือก **เพียง 1 Configuration** ไปรันช่วง Test (แต่ต้องบันทึกผลทุกแบบที่เคยลองไว้ในภาคผนวก)
+- **เกณฑ์การเลือก:** วัดผลทุกแบบ (Baseline + C1–C12) หลังหักต้นทุนและ Funding Rate ในช่วง Train แล้วเลือก **เพียง 1 Configuration** พร้อมกำหนด Position Size, Risk Limit และ Kill Rule ก่อนปลดล็อกไปรันช่วง Test ครั้งเดียว (บันทึกผลครบทุกแบบใน Ledger และภาคผนวก เพื่อคำนวณ Deflated Sharpe Ratio ด้วย $N$ ที่แท้จริง)
 
 ---
 
